@@ -17,9 +17,10 @@ public class Main extends Application {
 	public void start(Stage primaryStage) {
 		Main.primaryStage = primaryStage;
 		try {
-			Scene scene = sceneCreate("informationsBoiteDeDialogue.fxml", InformationsBoiteDeDialogue.class);
-			primaryStage.setScene(scene);
-			primaryStage.show();
+			modifyPrimaryStage(sceneCreate("jeuScene.fxml",
+					JeuScene.class), "TEST");
+            primaryStage.setResizable(false);
+            primaryStage.show();
 		} catch(Exception e) {
 			e.printStackTrace();
 		}

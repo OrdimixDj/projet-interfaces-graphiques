@@ -7,6 +7,7 @@ if "%commit%"=="" (
 	echo.
 	goto input
 )
+git config --global core.autocrlf false
 git add *
 git commit -a -m "%commit%"
 git push

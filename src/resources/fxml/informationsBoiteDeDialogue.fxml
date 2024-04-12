@@ -23,7 +23,7 @@
    <center>
       <VBox alignment="CENTER" BorderPane.alignment="CENTER">
          <children>
-            <Label text="Petit rappel des règles du jeu: bla bla bla&#10;&#10;" textAlignment="CENTER">
+            <Label fx:id="_test123" text="Petit rappel des règles du jeu: bla bla bla&#10;&#10;" textAlignment="CENTER">
                <font>
                   <Font name="Verdana" size="14.0" />
                </font>
