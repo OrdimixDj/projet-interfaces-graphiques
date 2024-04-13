@@ -1,20 +1,21 @@
 package application;
 
+import java.awt.Desktop;
+import java.net.URI;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.control.Label;
-import javafx.scene.layout.HBox;
+import javafx.scene.control.Hyperlink;
 
-class InformationsBoiteDeDialogue {
-	@FXML private Label _test123;
-	@FXML private void initialize() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(Main.fxmlPath + "barreOutils.fxml"));
-            HBox barreOutils = loader.load();
-
-            _test123.setText("TEST");
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
+public class InformationsBoiteDeDialogue {
+	@FXML private void hyperlinkClicked(ActionEvent ev) {
+		String hId = ((Hyperlink)ev.getSource()).getId();
+		try {
+			if(hId.equals("_faqHyperlink"))
+				Desktop.getDesktop().browse(new URI("https://bit.ly/3PNqDba"));
+			else if(hId.equals("_phoneHyperlink"))
+				Desktop.getDesktop().browse(new URI("https://bit.ly/4azyVf4"));
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
 }

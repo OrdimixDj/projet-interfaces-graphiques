@@ -48,7 +48,7 @@
                         <Font name="Verdana" size="14.0" />
                      </font>
                   </Label>
-                  <Hyperlink text="FAQ" textFill="#0479e7">
+                  <Hyperlink fx:id="_faqHyperlink" onAction="#hyperlinkClicked" text="FAQ" textFill="#0479e7">
                      <font>
                         <Font name="Verdana" size="14.0" />
                      </font>
@@ -67,7 +67,7 @@
             </Label>
             <HBox alignment="CENTER">
                <children>
-                  <Hyperlink text="01 23 45 67 89" textFill="#0479e7">
+                  <Hyperlink fx:id="_phoneHyperlink" onAction="#hyperlinkClicked" text="01 23 45 67 89" textFill="#0479e7">
                      <font>
                         <Font name="Verdana" size="14.0" />
                      </font>

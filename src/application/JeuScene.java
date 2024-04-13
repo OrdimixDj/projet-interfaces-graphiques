@@ -1,9 +1,10 @@
 package application;
 
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 
 public class JeuScene {
 	@FXML private BorderPane _root;
@@ -11,11 +12,12 @@ public class JeuScene {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(Main.fxmlPath + "barreOutils.fxml"));
             loader.setController(new BarreOutils());
-            HBox barreOutils = loader.load();
+            VBox barreOutils = loader.load();
 
             _root.setTop(barreOutils);
         } catch (Exception e) {
             e.printStackTrace();
         }
+        Platform.runLater(_root::requestFocus);
     }
 }

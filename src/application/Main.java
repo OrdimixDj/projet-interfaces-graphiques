@@ -17,8 +17,8 @@ public class Main extends Application {
 	public void start(Stage primaryStage) {
 		Main.primaryStage = primaryStage;
 		try {
-			modifyPrimaryStage(sceneCreate("jeuScene.fxml",
-					JeuScene.class), "TEST");
+			modifyPrimaryStage(sceneCreate("introPage.fxml",
+					IntroPage.class), "TEST");
             primaryStage.setResizable(false);
             primaryStage.show();
 		} catch(Exception e) {
@@ -26,11 +26,11 @@ public class Main extends Application {
 		}
 	}
 	
-	public <T> Scene sceneCreate(String fxmlFileName, Class<T> controllerClass) throws IOException
+	public static <T> Scene sceneCreate(String fxmlFileName, Class<T> controllerClass) throws IOException
     {
         FXMLLoader fxmlLoader = null;
         try {
-            fxmlLoader = new FXMLLoader(getClass().getResource(fxmlPath + fxmlFileName));
+            fxmlLoader = new FXMLLoader(Main.class.getResource(fxmlPath + fxmlFileName));
             fxmlLoader.setController(controllerClass.getDeclaredConstructor().newInstance());
         } catch (Exception e) {
             System.err.println("Error during FXML load");
