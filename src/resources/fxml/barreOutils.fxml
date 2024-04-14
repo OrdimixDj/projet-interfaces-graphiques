@@ -2,6 +2,7 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tooltip?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
@@ -12,7 +13,7 @@
    <children>
       <HBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="100.0" prefWidth="700.0" spacing="120.0">
          <children>
-            <Button mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0">
+            <Button mnemonicParsing="false" onAction="#boutonRejouer" prefHeight="50.0" prefWidth="50.0">
                <graphic>
                   <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -20,6 +21,9 @@
                      </image>
                   </ImageView>
                </graphic>
+               <tooltip>
+                  <Tooltip text="Lancer une nouvelle partie" />
+               </tooltip>
             </Button>
             <Button fx:id="_optionsButton" layoutX="327.0" layoutY="31.0" mnemonicParsing="false" onAction="#afficherDialog" prefHeight="50.0" prefWidth="50.0">
                <graphic>
@@ -29,6 +33,9 @@
                      </image>
                   </ImageView>
                </graphic>
+               <tooltip>
+                  <Tooltip text="Options" />
+               </tooltip>
             </Button>
             <Button fx:id="_informationsButton" layoutX="360.0" layoutY="31.0" mnemonicParsing="false" onAction="#afficherDialog" prefHeight="50.0" prefWidth="50.0">
                <graphic>
@@ -38,6 +45,9 @@
                      </image>
                   </ImageView>
                </graphic>
+               <tooltip>
+                  <Tooltip text="Règles - Assistance" />
+               </tooltip>
             </Button>
             <Button layoutX="393.0" layoutY="31.0" mnemonicParsing="false" onAction="#boutonQuitter" prefHeight="50.0" prefWidth="50.0">
                <graphic>
@@ -47,6 +57,9 @@
                      </image>
                   </ImageView>
                </graphic>
+               <tooltip>
+                  <Tooltip text="Quitter le jeu" />
+               </tooltip>
             </Button>
          </children>
       </HBox>

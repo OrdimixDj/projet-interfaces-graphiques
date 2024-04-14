@@ -15,7 +15,6 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
    <center>
       <StackPane>
@@ -53,7 +52,7 @@
                                           <Font name="Verdana" size="14.0" />
                                        </font>
                                     </Label>
-                                    <Slider blockIncrement="5.0" majorTickUnit="5.0" max="30.0" min="5.0" minorTickCount="0" prefWidth="300.0" showTickLabels="true" showTickMarks="true" value="10.0">
+                                    <Slider fx:id="_slider" blockIncrement="5.0" majorTickUnit="5.0" max="20.0" min="5.0" minorTickCount="0" onMouseClicked="#testSliderValue" onMouseDragged="#testSliderValue" prefWidth="300.0" showTickLabels="true" showTickMarks="true" value="10.0">
                                        <VBox.margin>
                                           <Insets />
                                        </VBox.margin>
@@ -63,7 +62,7 @@
                               <StackPane>
                                  <children>
                                     <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="50.0" stroke="BLACK" strokeType="INSIDE" width="75.0" />
-                                    <Label text="Aa">
+                                    <Label fx:id="_testSizeLabel" text="Aa">
                                        <font>
                                           <Font name="Verdana" size="14.0" />
                                        </font>
