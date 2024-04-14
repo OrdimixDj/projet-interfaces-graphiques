@@ -22,12 +22,12 @@ public class OptionsBoiteDeDialogue {
             value = value - (value % gap);
         }
         _slider.setValue(value);
-        _testSizeLabel.setFont(new Font(value*14/10));
+        _testSizeLabel.setFont(new Font(Main.fontSize*Main.fontCoef));
         Main.fontSize = value;
     }
 	
 	@FXML private void initialize() {
 		_slider.setValue(Main.fontSize);
-		_testSizeLabel.setFont(new Font(Main.fontSize*14/10));
+		_testSizeLabel.setFont(new Font(Main.fontSize*Main.fontCoef));
 	}
 }

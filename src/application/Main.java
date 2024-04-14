@@ -17,7 +17,10 @@ public class Main extends Application {
     public static Stage primaryStage;
     public final static String fxmlPath = "/resources/fxml/";
     public static boolean darkMode = false;
+    public static int nbVies = 10;
     public static double fontSize = 10;
+    public static final double fontCoef = 1.4;
+    public static boolean enPartie = false;
 
 	@Override
 	public void start(Stage primaryStage) {

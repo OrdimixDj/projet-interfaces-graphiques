@@ -17,11 +17,11 @@
 
 <BorderPane fx:id="_root" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefWidth="700.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
    <center>
-      <VBox alignment="CENTER" spacing="100.0" BorderPane.alignment="CENTER">
+      <VBox alignment="CENTER" spacing="30.0" BorderPane.alignment="CENTER">
          <children>
             <StackPane>
                <children>
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="240.0" stroke="BLACK" strokeType="INSIDE" width="650.0" />
+                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="287.0" stroke="BLACK" strokeType="INSIDE" width="650.0" />
                   <GridPane prefHeight="240.0" prefWidth="600.0">
                     <columnConstraints>
                       <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
@@ -93,7 +93,7 @@
                                     </ImageView>
                                  </children>
                               </HBox>
-                              <Label text="Username">
+                              <Label fx:id="_joueurLabel" text="Joueur">
                                  <font>
                                     <Font name="Verdana" size="14.0" />
                                  </font>
@@ -160,7 +160,7 @@
                                     </ImageView>
                                  </children>
                               </HBox>
-                              <Label text="Ordinateur">
+                              <Label fx:id="_ordiLabel" text="Ordinateur">
                                  <font>
                                     <Font name="Verdana" size="14.0" />
                                  </font>
@@ -172,10 +172,10 @@
                         <Insets />
                      </StackPane.margin>
                      <padding>
-                        <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+                        <Insets bottom="35.0" left="10.0" right="10.0" top="35.0" />
                      </padding>
                   </GridPane>
-                  <ImageView fitHeight="243.0" fitWidth="445.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fitHeight="392.0" fitWidth="560.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../images/combat.png" />
                      </image>
@@ -183,15 +183,15 @@
                         <Insets left="45.0" />
                      </StackPane.margin>
                   </ImageView>
-                  <Label text="CLIQUE SUR&#10;TON CHOIX&#10;POUR JOUER" textAlignment="CENTER">
+                  <Label fx:id="_instructionsLabel" style="-fx-font-weight: bold;" text="CLIQUE SUR&#10;TON CHOIX&#10;POUR JOUER" textAlignment="CENTER">
                      <StackPane.margin>
-                        <Insets right="15.0" top="25.0" />
+                        <Insets right="40.0" top="25.0" />
                      </StackPane.margin>
                      <font>
-                        <Font name="Verdana Bold" size="14.0" />
+                        <Font name="Verdana" size="14.0" />
                      </font>
                   </Label>
-                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="404.0" spacing="200.0">
+                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="404.0" spacing="250.0">
                      <children>
                         <StackPane>
                            <children>
@@ -265,6 +265,9 @@
                      </graphic>
                   </Button>
                </children>
+               <VBox.margin>
+                  <Insets bottom="10.0" />
+               </VBox.margin>
             </HBox>
          </children>
          <BorderPane.margin>

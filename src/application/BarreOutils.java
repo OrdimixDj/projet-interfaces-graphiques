@@ -23,6 +23,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.text.Font;
 
 public class BarreOutils {
+	@FXML private Label _title;
 	@FXML private void boutonRejouer() {
 		if(Main.primaryStage.getScene().getClass().equals(IntroPage.class))
 		{
@@ -50,7 +51,7 @@ public class BarreOutils {
 					+ "Cela entraînera la réinitialisation de la partie en cours.\n"
 					+ "Cette action est IRRÉVERSIBLE !");
 
-			dialog.getDialogPane().setStyle("-fx-font-size: " + Main.fontSize*14/10);
+			dialog.getDialogPane().setStyle("-fx-font-size: " + Main.fontSize*Main.fontCoef);
 
 			Optional<ButtonType> reponse = dialog.showAndWait();
 			
@@ -85,7 +86,7 @@ public class BarreOutils {
 	        								+ "Cette action est IRRÉVERSIBLE !\n"
 	        								+ "Êtes-vous certain de vouloir accomplir cet acte ?");
 
-	        dialog.getDialogPane().setStyle("-fx-font-size: " + Main.fontSize*14/10);
+	        dialog.getDialogPane().setStyle("-fx-font-size: " + Main.fontSize*Main.fontCoef);
 	        
 	        root.getChildren().addAll(imageView, avertissement);
 	        root.setAlignment(Pos.CENTER);
@@ -143,13 +144,17 @@ public class BarreOutils {
 			{
 				Main.primaryStage.getScene().getRoot().lookupAll(".button").forEach(node -> {
 		            if (node instanceof Button && !(((Button)node).getText().isEmpty())) {
-		                ((Button)node).setFont(new Font(Main.fontSize*14/10));
+		                ((Button)node).setStyle("-fx-font-size: " + Main.fontSize*Main.fontCoef);
 		            }
 		        });
 
 				Main.primaryStage.getScene().getRoot().lookupAll(".label").forEach(node -> {
 		        	if (node instanceof Label) {
-		            	((Label)node).setFont(new Font(Main.fontSize*14/10));
+		        		if (((Label)node).getStyle().contains("-fx-font-weight")) {
+			            	((Label)node).setStyle("-fx-font-weight: bold; -fx-font-size: " + Main.fontSize*Main.fontCoef);
+		        		} else {
+			            	((Label)node).setStyle("-fx-font-size: " + Main.fontSize*Main.fontCoef);
+		        		}
 		            }
 		        });
 			}
@@ -159,5 +164,6 @@ public class BarreOutils {
 	}
 	
 	@FXML private void initialize() {
+		_title.setStyle("-fx-font-size: " + Main.fontSize*Main.fontCoef);
 	}
 }

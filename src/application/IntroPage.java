@@ -4,6 +4,7 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
@@ -16,6 +17,7 @@ public class IntroPage {
 		try {
 			Main.modifyPrimaryStage(Main.sceneCreate("jeuScene.fxml",
 					JeuScene.class), Main.title);
+			Main.enPartie = true;
 		} catch(Exception e) {
 			e.printStackTrace();
 		}
@@ -31,6 +33,8 @@ public class IntroPage {
             e.printStackTrace();
         }
         
+        _startButton.setFont(new Font(Main.fontSize*Main.fontCoef));
+                
         Platform.runLater(_root::requestFocus);
     }
 }

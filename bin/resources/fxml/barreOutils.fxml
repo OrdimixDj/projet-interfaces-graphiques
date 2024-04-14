@@ -63,7 +63,7 @@
             </Button>
          </children>
       </HBox>
-      <Label text="Jeu du Pierre-Feuille-Ciseaux">
+      <Label fx:id="_title" text="Jeu du Pierre-Feuille-Ciseaux">
          <font>
             <Font name="Verdana" size="24.0" />
          </font>
