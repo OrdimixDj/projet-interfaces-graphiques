@@ -17,7 +17,6 @@ public class IntroPage {
 		try {
 			Main.modifyPrimaryStage(Main.sceneCreate("jeuScene.fxml",
 					JeuScene.class), Main.title);
-			Main.enPartie = true;
 		} catch(Exception e) {
 			e.printStackTrace();
 		}

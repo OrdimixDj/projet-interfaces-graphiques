@@ -1,6 +1,5 @@
 package application;
 
-import java.io.IOException;
 import java.util.Optional;
 
 import javafx.application.Platform;
@@ -14,18 +13,17 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ButtonBar.ButtonData;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Dialog;
-import javafx.scene.control.Hyperlink;
+import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
-import javafx.scene.text.Font;
 
 public class BarreOutils {
 	@FXML private Label _title;
 	@FXML private void boutonRejouer() {
-		if(Main.primaryStage.getScene().getClass().equals(IntroPage.class))
+		if(!Main.enPartie)
 		{
 			try {
 				Main.modifyPrimaryStage(Main.sceneCreate("jeuScene.fxml",
@@ -36,35 +34,40 @@ public class BarreOutils {
 		}
 		else
 		{
-			Alert dialog = new Alert(AlertType.WARNING);
-
-	        ButtonType buttonTypeYes = new ButtonType("OUI", ButtonData.YES);
-			ButtonType buttonTypeNo = new ButtonType ("NON", ButtonData.NO);
-	        dialog.getDialogPane().getButtonTypes().setAll(buttonTypeYes, buttonTypeNo);
-			
-			Button yesButton = (Button)dialog.getDialogPane().lookupButton(buttonTypeYes);
-	        yesButton.setStyle("-fx-background-color: #FFAB00; -fx-text-fill: white;");
-			
-			dialog.setTitle("Action irréversible");
-			dialog.setHeaderText("Relancer une nouvelle partie");
-			dialog.setContentText("Es-tu sûr de vouloir continuer et commencer une nouvelle partie ?\n"
+			String contentText = "Es-tu sûr de vouloir continuer et commencer une nouvelle partie ?\n"
 					+ "Cela entraînera la réinitialisation de la partie en cours.\n"
-					+ "Cette action est IRRÉVERSIBLE !");
-
-			dialog.getDialogPane().setStyle("-fx-font-size: " + Main.fontSize*Main.fontCoef);
-
-			Optional<ButtonType> reponse = dialog.showAndWait();
+					+ "Cette action est IRRÉVERSIBLE !";
 			
-			if (reponse.get() == buttonTypeYes)
+			Optional<ButtonType> reponse = afficherActionIrreversibleAlert(contentText);
+					
+			if (reponse.isPresent() && reponse.get() == ButtonType.YES)
 			{
 				try {
 					Main.modifyPrimaryStage(Main.sceneCreate("jeuScene.fxml",
 							JeuScene.class), Main.title);
+					Main.enPartie = false;
 				} catch(Exception e) {
 					e.printStackTrace();
 				}
 			}
 		}		
+	}
+	
+	private Optional<ButtonType> afficherActionIrreversibleAlert(String contentText) {
+		Alert dialog = new Alert(AlertType.WARNING);
+
+		dialog.getButtonTypes().setAll(ButtonType.YES, ButtonType.NO);
+		
+		Button yesButton = (Button)dialog.getDialogPane().lookupButton(ButtonType.YES);
+        yesButton.setStyle("-fx-background-color: #FFAB00; -fx-text-fill: white;");
+		
+		dialog.setTitle("Action irréversible");
+		dialog.setHeaderText("Action irréversible");
+		dialog.setContentText(contentText);
+
+		dialog.getDialogPane().setStyle("-fx-font-size: " + Main.fontSize*Main.fontCoef);
+
+		return dialog.showAndWait();
 	}
 	
 	@FXML private void boutonQuitter() {
@@ -81,7 +84,8 @@ public class BarreOutils {
 
 	        imageView.setFitHeight(150);
 	        imageView.setPreserveRatio(true);
-	        
+
+			dialog.setHeaderText("Fermer le jeu");
 	        Label avertissement = new Label("Ceci va fermer le jeu.\n"
 	        								+ "Cette action est IRRÉVERSIBLE !\n"
 	        								+ "Êtes-vous certain de vouloir accomplir cet acte ?");
@@ -118,6 +122,10 @@ public class BarreOutils {
 			
             Dialog<Void> dialog = new Dialog<>();
 			FXMLLoader fxmlLoader = new FXMLLoader();
+			
+			ButtonType buttonTypeOk = new ButtonType("OK", ButtonData.OK_DONE);
+	        dialog.getDialogPane().getButtonTypes().addAll(buttonTypeOk);
+			
 			if(bId.equals("_informationsButton"))
 			{
 				 fxmlLoader = new FXMLLoader(Main.class.getResource(
@@ -125,18 +133,55 @@ public class BarreOutils {
 		         fxmlLoader.setController(new InformationsBoiteDeDialogue());
 				 dialog.setTitle("Informations");
 			}
-			else
+			else // if(bId.equals("_optionsButton")
 			{
 				 fxmlLoader = new FXMLLoader(Main.class.getResource(
 	            			Main.fxmlPath + "optionsBoiteDeDialogue.fxml"));
 		         fxmlLoader.setController(new OptionsBoiteDeDialogue());
 				 dialog.setTitle("Options");
+				 DialogPane dialogPane = dialog.getDialogPane();
+				 dialogPane.setStyle("-fx-background-color: F8CECC;");
+				 int ancienNbVies = Main.nbVies;
+			     ((Button)dialogPane.lookupButton(buttonTypeOk)).setOnAction(e -> {
+			            if(Main.enPartie && Main.nbVies != ancienNbVies)
+			            {
+			            	String contentText = "Es-tu sûr de vouloir continuer et changer le nombre de vie par joueur ?\n"
+			    					+ "Cela entraînera la réinitialisation de la partie en cours.\n"
+			    					+ "Cette action est IRRÉVERSIBLE !";
+			    			
+			    			Optional<ButtonType> reponse = afficherActionIrreversibleAlert(contentText);
+			    					
+			    			if (reponse.isPresent() && reponse.get() == ButtonType.YES)
+			    			{
+			    				try {
+			    					Main.modifyPrimaryStage(Main.sceneCreate("jeuScene.fxml",
+			    							JeuScene.class), Main.title);
+			    					Main.enPartie = false;
+			    				} catch(Exception ex) {
+			    					ex.printStackTrace();
+			    				}
+			    			}
+			    			else if (reponse.isPresent() && reponse.get() == ButtonType.NO)
+			    			{
+			    				Main.nbVies = ancienNbVies;
+			    			}
+			            }
+			            else if (!Main.enPartie && Main.nbVies != ancienNbVies)
+			            {
+			            	try {
+		    					Main.modifyPrimaryStage(Main.sceneCreate("jeuScene.fxml",
+		    							JeuScene.class), Main.title);
+		    					Main.enPartie = false;
+		    				} catch(Exception ex) {
+		    					ex.printStackTrace();
+		    				}
+			            }
+			            
+			            dialog.close();
+			     });
 			}
 			
 	        dialog.getDialogPane().setContent((BorderPane)fxmlLoader.load());
-
-	        ButtonType buttonTypeOk = new ButtonType("OK", ButtonData.OK_DONE);
-	        dialog.getDialogPane().getButtonTypes().addAll(buttonTypeOk);
 
 			dialog.showAndWait();
 			
@@ -157,6 +202,9 @@ public class BarreOutils {
 		        		}
 		            }
 		        });
+				
+				Main.modifyPrimaryStage(Main.primaryStage.getScene(), Main.title);
+				Main.primaryStage.show();
 			}
         } catch (Exception e) {
             e.printStackTrace();
@@ -164,6 +212,6 @@ public class BarreOutils {
 	}
 	
 	@FXML private void initialize() {
-		_title.setStyle("-fx-font-size: " + Main.fontSize*Main.fontCoef);
+		_title.setStyle("-fx-font-weight: bold; -fx-font-size: " + Main.fontSize*24/10);
 	}
 }
