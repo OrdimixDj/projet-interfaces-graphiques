@@ -31,10 +31,10 @@ public class InformationsBoiteDeDialogue {
 			case 1:
 				for (Node node : ((VBox)box).getChildren()) {
 		            if (node instanceof Label) {
-		            	((Label)node).setStyle("-fx-font-size: " + Main.fontSize*Main.fontCoef);
+		            	((Label)node).setStyle("-fx-font-size: " + Main.options.getFontSize());
 		            }
 		            else if(node instanceof Hyperlink) {
-		            	((Hyperlink)node).setStyle("-fx-font-size: " + Main.fontSize*Main.fontCoef);
+		            	((Hyperlink)node).setStyle("-fx-font-size: " + Main.options.getFontSize());
 		            }
 		            else if(node instanceof VBox) {
 		            	recursiveSizeChange(node, 1);
@@ -48,10 +48,10 @@ public class InformationsBoiteDeDialogue {
 			case 2:
 				for (Node node : ((HBox)box).getChildren()) {
 		            if (node instanceof Label) {
-		            	((Label)node).setStyle("-fx-font-size: " + Main.fontSize*Main.fontCoef);
+		            	((Label)node).setStyle("-fx-font-size: " + Main.options.getFontSize());
 		            }
 		            else if(node instanceof Hyperlink) {
-		            	((Hyperlink)node).setStyle("-fx-font-size: " + Main.fontSize*Main.fontCoef);
+		            	((Hyperlink)node).setStyle("-fx-font-size: " + Main.options.getFontSize());
 		            }
 		            else if(node instanceof VBox) {
 		            	recursiveSizeChange(node, 1);
@@ -65,7 +65,7 @@ public class InformationsBoiteDeDialogue {
 	}
 	
 	@FXML private void initialize() {
-		_informationsTitleLabel.setStyle("-fx-font-weight: bold; -fx-font-size: " + Main.fontSize*24/10);
+		_informationsTitleLabel.setStyle("-fx-font-weight: bold; -fx-font-size: " + Main.options.getFontSize()*24/10);
 		recursiveSizeChange(_informationsVBox, 1);
 	}
 }

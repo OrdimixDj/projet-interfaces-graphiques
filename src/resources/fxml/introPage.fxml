@@ -27,7 +27,7 @@
                               <Image url="@../images/eclairDeZeus.png" />
                            </image>
                         </ImageView>
-                        <Button fx:id="_startButton" mnemonicParsing="false" onAction="#startButtonClicked" text="C'EST PARTI ? ON COMMENCE ? ON LEUR&#10;MONTRE QUI EST LE VRAI WINNER ????&#10;CLIQUE ICI POUR LE PROUVER" textAlignment="CENTER" wrapText="true">
+                        <Button fx:id="_startButton" mnemonicParsing="false" onAction="#startButtonClicked" text="C'EST PARTI? ON COMMENCE ? ON LEUR MONTRE QUI EST LE VRAI WINNER???? CLIQUE ICI POUR LE PROUVER" textAlignment="CENTER" wrapText="true">
                            <font>
                               <Font name="Verdana" size="14.0" />
                            </font>

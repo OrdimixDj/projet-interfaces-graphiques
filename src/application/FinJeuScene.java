@@ -3,11 +3,11 @@ package application;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 
@@ -16,76 +16,65 @@ public class FinJeuScene {
 	@FXML private Label _annonceGagnantsLabel;
 	@FXML private Label _joueurLabel;
 	@FXML private Label _ordiLabel;
-	@FXML private HBox _viesJoueurLigne1HBox;
-	@FXML private HBox _viesJoueurLigne2HBox;
-	@FXML private HBox _viesOrdiLigne1HBox;
-	@FXML private HBox _viesOrdiLigne2HBox;
 	@FXML private ImageView _resultatJoueurImageView;
 	@FXML private ImageView _resultatOrdiImageView;
 	@FXML private ImageView _johnCenaImageView;
-	GestionJeu jeu;
-
-	public FinJeuScene(GestionJeu jeu) {
-		this.jeu = jeu;
-	}
-
+	@FXML private Button _rejouerButton;
 
 	@FXML private void initialize() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource(Main.fxmlPath + "barreOutils.fxml"));
             loader.setController(new BarreOutils());
             VBox barreOutils = loader.load();
-
             _root.setTop(barreOutils);
         } catch (Exception e) {
             e.printStackTrace();
         }
 
-    	_joueurLabel.setFont(new Font(Main.fontSize * Main.fontCoef));
-    	_ordiLabel.setFont(new Font(Main.fontSize * Main.fontCoef));
-    	_annonceGagnantsLabel.setFont(new Font(Main.fontSize * Main.fontCoef));
-		
-    	if(jeu.JoueurGagne()) {
-    		_viesOrdiLigne1HBox.setVisible(false);
-    		_viesOrdiLigne2HBox.setVisible(false);
-    		for(int i = 10; i > Main.nbVies - jeu.get_pointsOrdi(); i--)
-    		{
-    			for (Node image : _viesJoueurLigne1HBox.getChildren()) {
-    	            if(image.getId().equals("_vie" + i + "Joueur"))
-    	            {
-    	            	image.setVisible(false);
-    	            }
-    	        }
-    			
-    			for (Node image : _viesJoueurLigne2HBox.getChildren()) {
-    	            if(image.getId().equals("_vie" + i + "Joueur"))
-    	            {
-    	            	image.setVisible(false);
-    	            }
-    	        }
-    		}	
-    	}
-    	else
+    	_annonceGagnantsLabel.setFont(new Font(Main.options.getFontSize()));
+    	_rejouerButton.setFont(new Font(Main.options.getFontSize()));
+    	_joueurLabel.setFont(new Font(Main.options.getFontSize()));
+    	_ordiLabel.setFont(new Font(Main.options.getFontSize()));
+    	
+    	if(Main.jeu.JoueurGagne())
     	{
-    		_viesJoueurLigne1HBox.setVisible(false);
-    		_viesJoueurLigne2HBox.setVisible(false);
+    		_resultatJoueurImageView.setImage(new Image(Main.class
+	        		.getResource("/resources/images/trophee.png").toString()));
+    		_resultatOrdiImageView.setImage(new Image(Main.class
+	        		.getResource("/resources/images/teteDeMort.png").toString()));
     		
-    		for(int i = 10; i > Main.nbVies - jeu.get_pointsJoueur(); i--)
-    		{
-    			for (Node image : _viesOrdiLigne1HBox.getChildren()) {
-    	            if(image.getId().equals("_vie" + i + "Ordi"))
-    	            {
-    	            	image.setVisible(false);
-    	            }
-    	        }
-    			
-    			for (Node image : _viesOrdiLigne2HBox.getChildren()) {
-    	            if(image.getId().equals("_vie" + i + "Ordi"))
-    	            {
-    	            	image.setVisible(false);
-    	            }
-    	        }
-    		}	
+    		String nbViesRestantesText = "";
+    		
+    		int nbViesRestantes = (Main.jeu.get_maxPointsGagnants() - Main.jeu.get_pointsOrdi());
+    		if (nbViesRestantes == 1)
+    			nbViesRestantesText = "1 VIE RESTANTE";
+    		else
+    			nbViesRestantesText = nbViesRestantes + " VIES RESTANTES";
+    		
+    		_annonceGagnantsLabel.setText("L'ORDINATEUR EST MORT\nFÉLICITATIONS\nTU REMPORTES LA PARTIE\nAVEC SEULEMENT " + nbViesRestantesText);
+    		_rejouerButton.setText("T'AS GAGNÉ, MAIS ÉTAIT-CE DE LA CHANCE OU DU TALENT ?\nPROUVE LE, REFAIS UNE PARTIE !\nCLIQUE ICI POUR REJOUER!!!!");
+    		_johnCenaImageView.setImage(new Image(Main.class.getResource("/resources/images/johnCenaMusclor.png").toString()));
+    	}
+    	else // L'ordinateur gagne
+    	{
+    		_resultatJoueurImageView.setImage(new Image(Main.class
+	        		.getResource("/resources/images/teteDeMort.png").toString()));
+    		_resultatOrdiImageView.setImage(new Image(Main.class
+	        		.getResource("/resources/images/trophee.png").toString()));
+
+    		String nbViesRestantesText = "";
+    		
+    		int nbViesRestantes = (Main.jeu.get_maxPointsGagnants() - Main.jeu.get_pointsJoueur());
+    		if (nbViesRestantes == 1)
+    			nbViesRestantesText = "1 VIE RESTANTE";
+    		else
+    			nbViesRestantesText = nbViesRestantes + " VIES RESTANTES";
+    		
+    		
+    		_annonceGagnantsLabel.setText("TU ES MORT\nMES CONDOLÉANCES\nTU PERDS LA PARTIE\nL'ORDINATEUR EST LE GRAND GAGNANT\nAVEC SEULEMENT "
+    				+ nbViesRestantesText);
+    		_rejouerButton.setText("UNE REVANCHE ?\nJE SAIS PAS TOI, MAIS MOI JE FINIS PAS SUR UNE DÉFAITE\nCLIQUE ICI POUR REJOUER!!!!");
+    		_johnCenaImageView.setImage(new Image(Main.class.getResource("/resources/images/johnCenaSeum.png").toString()));
     	}
     	
     	Main.enPartie = false;

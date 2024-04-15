@@ -65,7 +65,7 @@ public class BarreOutils {
 		dialog.setHeaderText("Action irréversible");
 		dialog.setContentText(contentText);
 
-		dialog.getDialogPane().setStyle("-fx-font-size: " + Main.fontSize*Main.fontCoef);
+		dialog.getDialogPane().setStyle("-fx-font-size: " + Main.options.getFontSize());
 
 		return dialog.showAndWait();
 	}
@@ -90,7 +90,7 @@ public class BarreOutils {
 	        								+ "Cette action est IRRÉVERSIBLE !\n"
 	        								+ "Êtes-vous certain de vouloir accomplir cet acte ?");
 
-	        dialog.getDialogPane().setStyle("-fx-font-size: " + Main.fontSize*Main.fontCoef);
+	        dialog.getDialogPane().setStyle("-fx-font-size: " + Main.options.getFontSize());
 	        
 	        root.getChildren().addAll(imageView, avertissement);
 	        root.setAlignment(Pos.CENTER);
@@ -137,13 +137,13 @@ public class BarreOutils {
 			{
 				 fxmlLoader = new FXMLLoader(Main.class.getResource(
 	            			Main.fxmlPath + "optionsBoiteDeDialogue.fxml"));
-		         fxmlLoader.setController(new OptionsBoiteDeDialogue());
+		         fxmlLoader.setController(Main.options);
 				 dialog.setTitle("Options");
 				 DialogPane dialogPane = dialog.getDialogPane();
 				 dialogPane.setStyle("-fx-background-color: F8CECC;");
-				 int ancienNbVies = Main.nbVies;
+				 int ancienNbVies = Main.jeu.get_maxPointsGagnants();
 			     ((Button)dialogPane.lookupButton(buttonTypeOk)).setOnAction(e -> {
-			            if(Main.enPartie && Main.nbVies != ancienNbVies)
+			            if(Main.enPartie && Main.jeu.get_maxPointsGagnants() != ancienNbVies)
 			            {
 			            	String contentText = "Es-tu sûr de vouloir continuer et changer le nombre de vie par joueur ?\n"
 			    					+ "Cela entraînera la réinitialisation de la partie en cours.\n"
@@ -163,10 +163,10 @@ public class BarreOutils {
 			    			}
 			    			else if (reponse.isPresent() && reponse.get() == ButtonType.NO)
 			    			{
-			    				Main.nbVies = ancienNbVies;
+			    				Main.jeu.set_maxPointsGagnants(ancienNbVies);
 			    			}
 			            }
-			            else if (!Main.enPartie && Main.nbVies != ancienNbVies)
+			            else if (!Main.enPartie && Main.jeu.get_maxPointsGagnants() != ancienNbVies)
 			            {
 			            	try {
 		    					Main.modifyPrimaryStage(Main.sceneCreate("jeuScene.fxml",
@@ -189,16 +189,24 @@ public class BarreOutils {
 			{
 				Main.primaryStage.getScene().getRoot().lookupAll(".button").forEach(node -> {
 		            if (node instanceof Button && !(((Button)node).getText().isEmpty())) {
-		                ((Button)node).setStyle("-fx-font-size: " + Main.fontSize*Main.fontCoef);
+		            	if(((Button)node).getStyle().contains("-fx-background-color")) {
+		            		((Button)node).setStyle("-fx-background-color: #F9EB60; -fx-font-size: " + Main.options.getFontSize());
+		            	}
+		            	else {
+			                ((Button)node).setStyle("-fx-font-size: " + Main.options.getFontSize());
+		            	}
 		            }
 		        });
 
 				Main.primaryStage.getScene().getRoot().lookupAll(".label").forEach(node -> {
 		        	if (node instanceof Label) {
-		        		if (((Label)node).getStyle().contains("-fx-font-weight")) {
-			            	((Label)node).setStyle("-fx-font-weight: bold; -fx-font-size: " + Main.fontSize*Main.fontCoef);
+		        		if (((Label)node).getStyle().contains("-fx-background-color")) {
+			            	((Label)node).setStyle("-fx-font-weight: bold; -fx-background-color: white; -fx-font-size: " + Main.options.getFontSize());
+		        		}
+			            else if (((Label)node).getStyle().contains("-fx-font-weight")) {
+			            	((Label)node).setStyle("-fx-font-weight: bold; -fx-font-size: " + Main.options.getFontSize());
 		        		} else {
-			            	((Label)node).setStyle("-fx-font-size: " + Main.fontSize*Main.fontCoef);
+			            	((Label)node).setStyle("-fx-font-size: " + Main.options.getFontSize());
 		        		}
 		            }
 		        });
@@ -212,6 +220,6 @@ public class BarreOutils {
 	}
 	
 	@FXML private void initialize() {
-		_title.setStyle("-fx-font-weight: bold; -fx-font-size: " + Main.fontSize*24/10);
+		_title.setStyle("-fx-font-weight: bold; -fx-font-size: " + Main.options.getFontSize());
 	}
 }

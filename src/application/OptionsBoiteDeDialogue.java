@@ -3,7 +3,6 @@ package application;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
-import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
@@ -16,7 +15,31 @@ public class OptionsBoiteDeDialogue {
 	@FXML CheckBox _modeSombreCheckBox;
 	@FXML Label _testSizeLabel;
 	@FXML HBox _radioButtonsHBox;
-	
+    private boolean darkMode = false;
+    private double fontSize = 14;
+    
+    public boolean getDarkMode()
+    {
+    	return darkMode;
+    }
+
+    public double getFontSize()
+    {
+    	return fontSize;
+    }
+    
+    public void setDarkMode(boolean darkMode)
+    {
+    	this.darkMode = darkMode;
+    }
+
+    public void setFontSize(double fontSize)
+    {
+    	this.fontSize = fontSize;
+    }
+    
+    
+    
 	@FXML private void testSliderValue() {
         double gap = _slider.getBlockIncrement();
 
@@ -30,21 +53,21 @@ public class OptionsBoiteDeDialogue {
             value = value - (value % gap);
         }
         _slider.setValue(value);
-        _testSizeLabel.setFont(new Font(Main.fontSize*Main.fontCoef));
-        Main.fontSize = value;
+        fontSize = value*14/10;
+        _testSizeLabel.setFont(new Font(fontSize));
     }
 	
 	@FXML private void changerNbVies(ActionEvent e) {
-		Main.nbVies = Integer.valueOf(((RadioButton)e.getSource()).getText());
+		Main.jeu.set_maxPointsGagnants(Integer.valueOf(((RadioButton)e.getSource()).getText()));
 	}
 	
 	@FXML private void initialize() {
-		_modeSombreCheckBox.setSelected(Main.darkMode);
-		_slider.setValue(Main.fontSize);
-		_testSizeLabel.setFont(new Font(Main.fontSize*Main.fontCoef));
+		_modeSombreCheckBox.setSelected(darkMode);
+		_slider.setValue(fontSize*10/14);
+		_testSizeLabel.setFont(new Font(fontSize));
 
 		for (Node node : _radioButtonsHBox.getChildren()) {
-            if(((RadioButton)node).getText().equals(String.valueOf(Main.nbVies)))
+            if(((RadioButton)node).getText().equals(String.valueOf(Main.jeu.get_maxPointsGagnants())))
             {
             	((RadioButton)node).setSelected(true);
             }

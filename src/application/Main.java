@@ -6,21 +6,14 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.stage.Stage;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Hyperlink;
-import javafx.scene.control.Label;
-import javafx.scene.text.Font;
-
 
 public class Main extends Application {
 	public static final String title = "Pierre Feuille Ciseaux";
     public static Stage primaryStage;
     public final static String fxmlPath = "/resources/fxml/";
-    public static boolean darkMode = false;
-    public static int nbVies = 10;
-    public static double fontSize = 10;
-    public static final double fontCoef = 1.4;
     public static boolean enPartie = false;
+    public static GestionJeu jeu = new GestionJeu();
+    public static OptionsBoiteDeDialogue options = new OptionsBoiteDeDialogue();
 
 	@Override
 	public void start(Stage primaryStage) {

@@ -4,7 +4,6 @@ import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
@@ -32,7 +31,7 @@ public class IntroPage {
             e.printStackTrace();
         }
         
-        _startButton.setFont(new Font(Main.fontSize*Main.fontCoef));
+        _startButton.setFont(new Font(Main.options.getFontSize()));
                 
         Platform.runLater(_root::requestFocus);
     }
