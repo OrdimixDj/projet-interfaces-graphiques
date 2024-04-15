@@ -48,8 +48,7 @@ public class FinJeuScene {
     	if(jeu.JoueurGagne()) {
     		_viesOrdiLigne1HBox.setVisible(false);
     		_viesOrdiLigne2HBox.setVisible(false);
-    		
-    		for(int i = 10; i > jeu.get_pointsOrdi() + 1; i--)
+    		for(int i = 10; i > Main.nbVies - jeu.get_pointsOrdi(); i--)
     		{
     			for (Node image : _viesJoueurLigne1HBox.getChildren()) {
     	            if(image.getId().equals("_vie" + i + "Joueur"))
@@ -71,7 +70,7 @@ public class FinJeuScene {
     		_viesJoueurLigne1HBox.setVisible(false);
     		_viesJoueurLigne2HBox.setVisible(false);
     		
-    		for(int i = 10; i > jeu.get_pointsJoueur() + 1; i--)
+    		for(int i = 10; i > Main.nbVies - jeu.get_pointsJoueur(); i--)
     		{
     			for (Node image : _viesOrdiLigne1HBox.getChildren()) {
     	            if(image.getId().equals("_vie" + i + "Ordi"))
@@ -88,7 +87,8 @@ public class FinJeuScene {
     	        }
     		}	
     	}
-    	    	
+    	
+    	Main.enPartie = false;
         Platform.runLater(_root::requestFocus);
     }
 }

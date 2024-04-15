@@ -84,8 +84,6 @@ public class JeuScene {
 		//          0 si égalité
 		//          1 si le joueur gagne la manche
 		int resultManche = jeu.CalculerPoints();
-		System.out.println("Joueur:" + jeu.get_pointsJoueur());
-		System.out.println("Ordinateur:" + jeu.get_pointsOrdi());
 		modifierAffichageCoeurs(resultManche);
 		modifierAffichageInstructions(resultManche);
 		
@@ -94,6 +92,7 @@ public class JeuScene {
 	        try {
 	            fxmlLoader = new FXMLLoader(Main.class.getResource(Main.fxmlPath + "finJeuScene.fxml"));
 	            fxmlLoader.setController(new FinJeuScene(jeu));
+	            
 		        Main.modifyPrimaryStage(new Scene(fxmlLoader.load()), Main.title);
 	        } catch (Exception ev) {
 	            System.err.println("Error during FXML load");
