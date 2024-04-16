@@ -2,10 +2,8 @@ package application;
 
 import javafx.application.Platform;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 
 public class IntroPage {
@@ -22,17 +20,10 @@ public class IntroPage {
 	}
 	
 	@FXML private void initialize() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(Main.fxmlPath + "barreOutils.fxml"));
-            loader.setController(new BarreOutils());
-            VBox barreOutils = loader.load();
-            _root.setTop(barreOutils);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+		Main.ajouterBarreDoutils(_root);
         
         _startButton.setFont(new Font(Main.options.getFontSize()));
-                
+
         Platform.runLater(_root::requestFocus);
     }
 }

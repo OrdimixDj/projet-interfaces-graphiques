@@ -3,9 +3,12 @@ package application;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Node;
+import javafx.scene.Scene;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.control.RadioButton;
 import javafx.scene.layout.HBox;
 import javafx.scene.text.Font;
@@ -40,15 +43,10 @@ public class OptionsBoiteDeDialogue {
     
     @FXML private void turnDarkMode() {    	
     	if(_modeSombreCheckBox.isSelected())
-    	{
     		darkMode = true;
-            Main.primaryStage.getScene().getStylesheets().add(getClass().getResource(Main.cssPath + "darkMode.css").toExternalForm());
-    	}
     	else
-    	{
             darkMode = false;
-            Main.primaryStage.getScene().getStylesheets().clear();
-    	}
+		changerModeSombre(Main.primaryStage.getScene());
     }
     
 	@FXML private void testSliderValue() {
@@ -70,6 +68,41 @@ public class OptionsBoiteDeDialogue {
 	
 	@FXML private void changerNbVies(ActionEvent e) {
 		Main.jeu.set_maxPointsGagnants(Integer.valueOf(((RadioButton)e.getSource()).getText()));
+	}
+	
+	public void changerModeSombre(Scene scene) {
+		if(darkMode)
+		{
+    		scene	.getStylesheets().add(getClass()
+    				.getResource(Main.cssPath + "darkMode.css").toExternalForm());
+    		
+    		scene.getRoot().lookupAll(".imageview").forEach(node -> {
+	        	if (node instanceof ImageView && ((ImageView)node).getImage() != null) {
+	        		String nomDarkMode = (((ImageView)node).getImage().getUrl());
+	        		nomDarkMode = nomDarkMode.substring(nomDarkMode.lastIndexOf("/") + 1)
+	        						.split("\\.")[0] + "DarkMode.png";
+	        		if (Main.class.getResource(Main.imagePath + nomDarkMode) != null) {
+		            	((ImageView)node).setImage(new Image(Main.class.getResource(
+		            			Main.imagePath + nomDarkMode).toString()));
+	        		}
+	            }
+	        });
+		}
+    	else
+    	{
+            scene.getStylesheets().clear();
+		
+			scene.getRoot().lookupAll(".imageview").forEach(node -> {
+	        	if (node instanceof ImageView && ((ImageView)node).getImage() != null) {
+	        		String nomDarkMode = (((ImageView)node).getImage().getUrl());
+	        		
+	        		if (nomDarkMode.contains("DarkMode.png")) {
+	        			nomDarkMode = nomDarkMode.replace("DarkMode.png", ".png");
+		            	((ImageView)node).setImage(new Image(nomDarkMode));
+	        		}
+	            }
+	        });
+    	}
 	}
 	
 	@FXML private void initialize() {

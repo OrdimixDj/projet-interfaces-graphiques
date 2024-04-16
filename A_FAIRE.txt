@@ -1,5 +1,8 @@
 Remplacer TOUS les chargements d'image par Main.imagepath
 Gérer le chargement direct en mode sombre pour chaque page ==> ajouter le css
+Pour chaque image, si il existe un nom de fichier pareil mais qui se finit par "Dark mode" on l'affiche
 Gérer l'inversion des couleurs des images de la barre d'outil
 Gérer le mode sombre des pop-up + informations
 Gérer le mode sombre du bouton jaune de fin ==> si, sinon si
+appeler la fonction modifDarkMode lors du clic sur la checkbox
+Utiliser les getter et les setter pour darkmode

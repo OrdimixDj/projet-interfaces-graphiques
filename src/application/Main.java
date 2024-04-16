@@ -3,9 +3,12 @@ package application;
 import java.io.IOException;
 
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.stage.Stage;
 import javafx.scene.Scene;
+import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.VBox;
 
 public class Main extends Application {
 	public static final String title = "Pierre Feuille Ciseaux";
@@ -44,8 +47,20 @@ public class Main extends Application {
         actualFxml = fxmlFileName;
         return new Scene(fxmlLoader.load());
     }
+	
+	public static void ajouterBarreDoutils(BorderPane _root) {
+		try {
+            FXMLLoader loader = new FXMLLoader(Main.class.getResource(Main.fxmlPath + "barreOutils.fxml"));
+            loader.setController(new BarreOutils());
+            VBox barreOutils = loader.load();
+            _root.setTop(barreOutils);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+	}
 
 	public static void modifyPrimaryStage(Scene newScene, String window_title) {       
+        Main.options.changerModeSombre(newScene);
         primaryStage.setScene(newScene);
         primaryStage.setTitle(window_title);
         primaryStage.sizeToScene();

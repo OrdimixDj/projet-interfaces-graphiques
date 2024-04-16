@@ -1,5 +1,7 @@
 package application;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 import javafx.application.Platform;
@@ -22,6 +24,11 @@ import javafx.scene.layout.HBox;
 
 public class BarreOutils {
 	@FXML private Label _title;
+	@FXML private ImageView _rejouerButtonImageView;
+	@FXML private ImageView _optionsButtonImageView;
+	@FXML private ImageView _informationsButtonImageView;
+	@FXML private ImageView _quitterButtonImageView;
+	
 	@FXML private void boutonRejouer() {
 		if(!Main.enPartie)
 		{
@@ -221,6 +228,27 @@ public class BarreOutils {
 	}
 	
 	@FXML private void initialize() {
-		_title.setStyle("-fx-font-weight: bold; -fx-font-size: " + Main.options.getFontSize());
+		_title.setStyle("-fx-font-weight: bold; -fx-font-size: "
+						+ Main.options.getFontSize());
+		
+		if(Main.options.getDarkMode())
+		{
+			ArrayList<ImageView> imgButtons = new ArrayList<>(List.of(
+					_rejouerButtonImageView,
+					_optionsButtonImageView,
+					_informationsButtonImageView,
+					_quitterButtonImageView));
+			
+			for(ImageView node: imgButtons)
+			{
+				String nomDarkMode = (((ImageView)node).getImage().getUrl());
+        		nomDarkMode = nomDarkMode.substring(nomDarkMode.lastIndexOf("/") + 1)
+        						.split("\\.")[0] + "DarkMode.png";
+        		if (Main.class.getResource(Main.imagePath + nomDarkMode) != null) {
+	            	((ImageView)node).setImage(new Image(Main.class.getResource(
+	            			Main.imagePath + nomDarkMode).toString()));
+        		}
+			}
+		}
 	}
 }

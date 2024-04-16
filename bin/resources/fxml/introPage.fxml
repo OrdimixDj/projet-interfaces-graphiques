@@ -13,7 +13,7 @@
    <center>
       <VBox alignment="CENTER" prefWidth="700.0" BorderPane.alignment="CENTER">
          <children>
-            <ImageView fitHeight="255.0" fitWidth="548.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="255.0" fitWidth="548.0" pickOnBounds="true" preserveRatio="true" styleClass="imageview">
                <image>
                   <Image url="@../images/pierreFeuilleCiseauxIntroScene.png" />
                </image>
@@ -22,7 +22,7 @@
                <children>
                   <StackPane prefWidth="350.0">
                      <children>
-                        <ImageView fitHeight="286.0" fitWidth="328.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fitHeight="286.0" fitWidth="328.0" pickOnBounds="true" preserveRatio="true" styleClass="imageview">
                            <image>
                               <Image url="@../images/eclairDeZeus.png" />
                            </image>
@@ -36,7 +36,7 @@
                   </StackPane>
                   <StackPane alignment="BOTTOM_RIGHT" prefWidth="300.0">
                      <children>
-                        <ImageView fitHeight="333.0" fitWidth="330.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fitHeight="333.0" fitWidth="330.0" pickOnBounds="true" preserveRatio="true" styleClass="imageview">
                            <image>
                               <Image url="@../images/johnCenaPouceHaut.png" />
                            </image>

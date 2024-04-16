@@ -25,15 +25,8 @@ public class FinJeuScene {
 	@FXML private Button _rejouerButton;
 
 	@FXML private void initialize() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(Main.fxmlPath + "barreOutils.fxml"));
-            loader.setController(new BarreOutils());
-            VBox barreOutils = loader.load();
-            _root.setTop(barreOutils);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
+		Main.ajouterBarreDoutils(_root);
+        
     	_annonceGagnantsLabel.setFont(new Font(Main.options.getFontSize()));
     	_rejouerButton.setFont(new Font(Main.options.getFontSize()));
     	_joueurLabel.setFont(new Font(Main.options.getFontSize()));

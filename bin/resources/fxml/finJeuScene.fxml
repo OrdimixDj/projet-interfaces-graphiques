@@ -22,7 +22,7 @@
             <StackPane>
                <children>
                   <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="224.0" stroke="BLACK" strokeType="INSIDE" width="650.0" StackPane.alignment="TOP_CENTER" />
-                  <ImageView fitHeight="294.0" fitWidth="646.0" pickOnBounds="true" preserveRatio="true" StackPane.alignment="TOP_CENTER">
+                  <ImageView fitHeight="294.0" fitWidth="646.0" pickOnBounds="true" preserveRatio="true" styleClass="imageview" StackPane.alignment="TOP_CENTER">
                      <image>
                         <Image url="@../images/confettis.png" />
                      </image>
@@ -72,8 +72,8 @@
                   </GridPane>
                   <HBox fx:id="_resultsHBox" alignment="CENTER" prefHeight="100.0" prefWidth="404.0" spacing="350.0" StackPane.alignment="TOP_CENTER">
                      <children>
-                        <ImageView fx:id="_resultatJoueurImageView" fitHeight="150.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
-                        <ImageView fx:id="_resultatOrdiImageView" fitHeight="150.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
+                        <ImageView fx:id="_resultatJoueurImageView" fitHeight="150.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" styleClass="imageview" />
+                        <ImageView fx:id="_resultatOrdiImageView" fitHeight="150.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" styleClass="imageview" />
                      </children>
                      <StackPane.margin>
                         <Insets />
@@ -91,7 +91,7 @@
                <children>
                   <StackPane prefWidth="300.0">
                      <children>
-                        <ImageView fitHeight="290.0" fitWidth="290.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fitHeight="290.0" fitWidth="290.0" pickOnBounds="true" preserveRatio="true" styleClass="imageview">
                            <image>
                               <Image url="@../images/explosionFinJeu.png" />
                            </image>
@@ -104,7 +104,7 @@
                   </StackPane>
                   <StackPane prefWidth="300.0">
                      <children>
-                        <ImageView fx:id="_johnCenaImageView" fitHeight="290.0" fitWidth="290.0" pickOnBounds="true" preserveRatio="true" />
+                        <ImageView fx:id="_johnCenaImageView" fitHeight="290.0" fitWidth="290.0" pickOnBounds="true" preserveRatio="true" styleClass="imageview" />
                      </children>
                   </StackPane>
                </children>

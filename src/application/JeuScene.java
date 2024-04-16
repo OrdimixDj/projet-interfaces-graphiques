@@ -171,15 +171,7 @@ public class JeuScene {
 	}
 	
 	@FXML private void initialize() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource(Main.fxmlPath + "barreOutils.fxml"));
-            loader.setController(new BarreOutils());
-            VBox barreOutils = loader.load();
-
-            _root.setTop(barreOutils);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+		Main.ajouterBarreDoutils(_root);
         
         Main.jeu.set_maxPointsGagnants(Main.jeu.get_maxPointsGagnants());
 
@@ -213,7 +205,7 @@ public class JeuScene {
     			_viesJoueurLigne2HBox.setVisible(false);
     			break;
     	}
-    	
+    	   	
         Platform.runLater(_root::requestFocus);
     }
 }
