@@ -38,7 +38,18 @@ public class OptionsBoiteDeDialogue {
     	this.fontSize = fontSize;
     }
     
-    
+    @FXML private void turnDarkMode() {    	
+    	if(_modeSombreCheckBox.isSelected())
+    	{
+    		darkMode = true;
+            Main.primaryStage.getScene().getStylesheets().add(getClass().getResource(Main.cssPath + "darkMode.css").toExternalForm());
+    	}
+    	else
+    	{
+            darkMode = false;
+            Main.primaryStage.getScene().getStylesheets().clear();
+    	}
+    }
     
 	@FXML private void testSliderValue() {
         double gap = _slider.getBlockIncrement();

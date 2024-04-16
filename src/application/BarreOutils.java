@@ -168,13 +168,16 @@ public class BarreOutils {
 			            }
 			            else if (!Main.enPartie && Main.jeu.get_maxPointsGagnants() != ancienNbVies)
 			            {
-			            	try {
-		    					Main.modifyPrimaryStage(Main.sceneCreate("jeuScene.fxml",
-		    							JeuScene.class), Main.title);
-		    					Main.enPartie = false;
-		    				} catch(Exception ex) {
-		    					ex.printStackTrace();
-		    				}
+			            	if(Main.actualFxml.equals("jeuScene.fxml"))
+			            	{
+			            		try {
+			    					Main.modifyPrimaryStage(Main.sceneCreate("jeuScene.fxml",
+			    							JeuScene.class), Main.title);
+			    					Main.enPartie = false;
+			    				} catch(Exception ex) {
+			    					ex.printStackTrace();
+			    				}
+			            	}
 			            }
 			            
 			            dialog.close();
@@ -187,6 +190,7 @@ public class BarreOutils {
 			
 			if(bId.equals("_optionsButton"))
 			{
+				
 				Main.primaryStage.getScene().getRoot().lookupAll(".button").forEach(node -> {
 		            if (node instanceof Button && !(((Button)node).getText().isEmpty())) {
 		            	if(((Button)node).getStyle().contains("-fx-background-color")) {
@@ -210,9 +214,6 @@ public class BarreOutils {
 		        		}
 		            }
 		        });
-				
-				Main.modifyPrimaryStage(Main.primaryStage.getScene(), Main.title);
-				Main.primaryStage.show();
 			}
         } catch (Exception e) {
             e.printStackTrace();

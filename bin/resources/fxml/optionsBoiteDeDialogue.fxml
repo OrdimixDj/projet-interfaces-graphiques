@@ -40,7 +40,7 @@
                                     <Font name="Verdana" size="14.0" />
                                  </font>
                               </Label>
-                              <CheckBox fx:id="_modeSombreCheckBox" mnemonicParsing="false" />
+                              <CheckBox fx:id="_modeSombreCheckBox" mnemonicParsing="false" onAction="#turnDarkMode" />
                            </children>
                         </HBox>
                         <HBox alignment="CENTER" spacing="25.0">

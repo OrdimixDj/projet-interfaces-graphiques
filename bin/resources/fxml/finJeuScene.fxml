@@ -96,7 +96,7 @@
                               <Image url="@../images/explosionFinJeu.png" />
                            </image>
                         </ImageView>
-                        <Button fx:id="_rejouerButton" mnemonicParsing="false" style="-fx-background-color: #F9EB60;" textAlignment="CENTER" wrapText="true" />
+                        <Button fx:id="_rejouerButton" mnemonicParsing="false" onAction="#boutonRejouer" style="-fx-background-color: #F9EB60;" textAlignment="CENTER" wrapText="true" />
                      </children>
                      <HBox.margin>
                         <Insets />

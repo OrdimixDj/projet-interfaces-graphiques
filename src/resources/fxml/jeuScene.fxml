@@ -20,9 +20,9 @@
    <center>
       <VBox alignment="CENTER" spacing="30.0" BorderPane.alignment="CENTER">
          <children>
-            <StackPane>
+            <StackPane prefHeight="287.0" prefWidth="660.0">
                <children>
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="287.0" stroke="BLACK" strokeType="INSIDE" width="650.0" />
+                  <Rectangle fx:id="_rectangle" arcHeight="5.0" arcWidth="5.0" fill="TRANSPARENT" height="287.0" stroke="BLACK" strokeType="INSIDE" width="650.0" />
                   <GridPane prefHeight="240.0" prefWidth="600.0">
                     <columnConstraints>
                       <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />

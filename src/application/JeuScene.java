@@ -14,6 +14,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 
 public class JeuScene {
@@ -86,12 +87,8 @@ public class JeuScene {
 		modifierAffichageInstructions(resultManche);
 		
 		if(Main.jeu.Gagnant()) {
-			FXMLLoader fxmlLoader = null;
-	        try {
-	            fxmlLoader = new FXMLLoader(Main.class.getResource(Main.fxmlPath + "finJeuScene.fxml"));
-	            fxmlLoader.setController(new FinJeuScene());
-	            
-		        Main.modifyPrimaryStage(new Scene(fxmlLoader.load()), Main.title);
+			try {
+		        Main.modifyPrimaryStage(Main.sceneCreate("finJeuScene.fxml", FinJeuScene.class), Main.title);
 	        } catch (Exception ev) {
 	            System.err.println("Error during FXML load");
 	            ev.printStackTrace();
@@ -183,7 +180,7 @@ public class JeuScene {
         } catch (Exception e) {
             e.printStackTrace();
         }
-
+        
         Main.jeu.set_maxPointsGagnants(Main.jeu.get_maxPointsGagnants());
 
     	_joueurLabel.setFont(new Font(Main.options.getFontSize()));

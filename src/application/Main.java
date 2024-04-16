@@ -11,6 +11,9 @@ public class Main extends Application {
 	public static final String title = "Pierre Feuille Ciseaux";
     public static Stage primaryStage;
     public final static String fxmlPath = "/resources/fxml/";
+    public final static String imagePath = "/resources/images/";
+    public final static String cssPath = "/resources/css/";
+    public static String actualFxml = "";
     public static boolean enPartie = false;
     public static GestionJeu jeu = new GestionJeu();
     public static OptionsBoiteDeDialogue options = new OptionsBoiteDeDialogue();
@@ -38,6 +41,7 @@ public class Main extends Application {
             System.err.println("Error during FXML load");
         }
         
+        actualFxml = fxmlFileName;
         return new Scene(fxmlLoader.load());
     }
 
