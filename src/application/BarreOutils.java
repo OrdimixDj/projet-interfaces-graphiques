@@ -1,5 +1,6 @@
 package application;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -9,6 +10,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
@@ -21,6 +23,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
+import javafx.stage.Stage;
 
 public class BarreOutils {
 	@FXML private Label _title;
@@ -28,13 +31,78 @@ public class BarreOutils {
 	@FXML private ImageView _optionsButtonImageView;
 	@FXML private ImageView _informationsButtonImageView;
 	@FXML private ImageView _quitterButtonImageView;
+	private final String title = "Pierre Feuille Ciseaux";
+	private final static String fxmlPath = "/resources/fxml/";
+	private final static String imagePath = "/resources/images/";
+	private final static String cssPath = "/resources/css/";
+	private String fxmlScene;
+	private Stage primaryStage;
+	private GestionJeu jeu;
+	private GestionOptions options;
+	
+	
+	public BarreOutils(String fxmlScene, Stage primaryStage, GestionJeu jeu, GestionOptions options) {
+		this.fxmlScene = fxmlScene;
+		this.options = options;
+		this.jeu = jeu;
+		this.primaryStage = primaryStage;
+	}
+	
+	private void modifyStageJeuScene() throws IOException {
+		FXMLLoader fxmlLoader = null;
+        try {
+            fxmlLoader = new FXMLLoader(Main.class.getResource(fxmlPath + "jeuScene.fxml"));
+            fxmlLoader.setController(new JeuScene(primaryStage, jeu, options));
+        } catch (Exception e) {
+            System.err.println("Error during FXML load");
+        }
+        
+        Scene newScene = new Scene(fxmlLoader.load());
+		
+		
+		if(options.getDarkMode())
+		{
+			newScene	.getStylesheets().add(getClass()
+    					.getResource(cssPath + "darkMode.css").toExternalForm());
+    		
+    		newScene.getRoot().lookupAll(".imageview").forEach(node -> {
+	        	if (node instanceof ImageView && ((ImageView)node).getImage() != null) {
+	        		String nomDarkMode = (((ImageView)node).getImage().getUrl());
+	        		nomDarkMode = nomDarkMode.substring(nomDarkMode.lastIndexOf("/") + 1)
+	        						.split("\\.")[0] + "DarkMode.png";
+	        		if (Main.class.getResource(imagePath + nomDarkMode) != null) {
+		            	((ImageView)node).setImage(new Image(Main.class.getResource(
+		            			imagePath + nomDarkMode).toString()));
+	        		}
+	            }
+	        });
+		}
+    	else
+    	{
+    		newScene.getStylesheets().clear();
+		
+    		newScene.getRoot().lookupAll(".imageview").forEach(node -> {
+	        	if (node instanceof ImageView && ((ImageView)node).getImage() != null) {
+	        		String nomDarkMode = (((ImageView)node).getImage().getUrl());
+	        		
+	        		if (nomDarkMode.contains("DarkMode.png")) {
+	        			nomDarkMode = nomDarkMode.replace("DarkMode.png", ".png");
+		            	((ImageView)node).setImage(new Image(nomDarkMode));
+	        		}
+	            }
+	        });
+    	}
+		
+		primaryStage.setScene(newScene);
+        primaryStage.setTitle(title);
+        primaryStage.sizeToScene();
+	}
 	
 	@FXML private void boutonRejouer() {
-		if(!Main.enPartie)
+		if(fxmlScene.equals("introPage.fxml") || fxmlScene.equals("finJeuScene.fxml"))
 		{
 			try {
-				Main.modifyPrimaryStage(Main.sceneCreate("jeuScene.fxml",
-						JeuScene.class), Main.title);
+				modifyStageJeuScene();
 			} catch (Exception e) {
 				e.printStackTrace();
 			}
@@ -50,9 +118,7 @@ public class BarreOutils {
 			if (reponse.isPresent() && reponse.get() == ButtonType.YES)
 			{
 				try {
-					Main.modifyPrimaryStage(Main.sceneCreate("jeuScene.fxml",
-							JeuScene.class), Main.title);
-					Main.enPartie = false;
+					modifyStageJeuScene();
 				} catch(Exception e) {
 					e.printStackTrace();
 				}
@@ -72,7 +138,7 @@ public class BarreOutils {
 		dialog.setHeaderText("Action irréversible");
 		dialog.setContentText(contentText);
 
-		dialog.getDialogPane().setStyle("-fx-font-size: " + Main.options.getFontSize());
+		dialog.getDialogPane().setStyle("-fx-font-size: " + options.getFontSize());
 
 		return dialog.showAndWait();
 	}
@@ -97,7 +163,7 @@ public class BarreOutils {
 	        								+ "Cette action est IRRÉVERSIBLE !\n"
 	        								+ "Êtes-vous certain de vouloir accomplir cet acte ?");
 
-	        dialog.getDialogPane().setStyle("-fx-font-size: " + Main.options.getFontSize());
+	        dialog.getDialogPane().setStyle("-fx-font-size: " + options.getFontSize());
 	        
 	        root.getChildren().addAll(imageView, avertissement);
 	        root.setAlignment(Pos.CENTER);
@@ -136,21 +202,21 @@ public class BarreOutils {
 			if(bId.equals("_informationsButton"))
 			{
 				 fxmlLoader = new FXMLLoader(Main.class.getResource(
-            			Main.fxmlPath + "informationsBoiteDeDialogue.fxml"));
-		         fxmlLoader.setController(new InformationsBoiteDeDialogue());
+            			fxmlPath + "informationsBoiteDeDialogue.fxml"));
+		         fxmlLoader.setController(new InformationsBoiteDeDialogue(options));
 				 dialog.setTitle("Informations");
 			}
 			else // if(bId.equals("_optionsButton")
 			{
 				 fxmlLoader = new FXMLLoader(Main.class.getResource(
-	            			Main.fxmlPath + "optionsBoiteDeDialogue.fxml"));
-		         fxmlLoader.setController(Main.options);
+	            			"/resources/fxml/optionsBoiteDeDialogue.fxml"));
+		         fxmlLoader.setController(new OptionsBoiteDeDialogue(primaryStage, jeu, options));
 				 dialog.setTitle("Options");
 				 DialogPane dialogPane = dialog.getDialogPane();
 				 dialogPane.setStyle("-fx-background-color: F8CECC;");
-				 int ancienNbVies = Main.jeu.get_maxPointsGagnants();
+				 int ancienNbVies = jeu.get_maxPointsGagnants();
 			     ((Button)dialogPane.lookupButton(buttonTypeOk)).setOnAction(e -> {
-			            if(Main.enPartie && Main.jeu.get_maxPointsGagnants() != ancienNbVies)
+			            if(fxmlScene.equals("jeuScene.fxml") && jeu.get_maxPointsGagnants() != ancienNbVies)
 			            {
 			            	String contentText = "Es-tu sûr de vouloir continuer et changer le nombre de vie par joueur ?\n"
 			    					+ "Cela entraînera la réinitialisation de la partie en cours.\n"
@@ -161,26 +227,22 @@ public class BarreOutils {
 			    			if (reponse.isPresent() && reponse.get() == ButtonType.YES)
 			    			{
 			    				try {
-			    					Main.modifyPrimaryStage(Main.sceneCreate("jeuScene.fxml",
-			    							JeuScene.class), Main.title);
-			    					Main.enPartie = false;
+			    					modifyStageJeuScene();
 			    				} catch(Exception ex) {
 			    					ex.printStackTrace();
 			    				}
 			    			}
 			    			else if (reponse.isPresent() && reponse.get() == ButtonType.NO)
 			    			{
-			    				Main.jeu.set_maxPointsGagnants(ancienNbVies);
+			    				jeu.set_maxPointsGagnants(ancienNbVies);
 			    			}
 			            }
-			            else if (!Main.enPartie && Main.jeu.get_maxPointsGagnants() != ancienNbVies)
+			            else if (!fxmlScene.equals("jeuScene.fxml") && jeu.get_maxPointsGagnants() != ancienNbVies)
 			            {
-			            	if(Main.actualFxml.equals("jeuScene.fxml"))
+			            	if(fxmlScene.equals("jeuScene.fxml"))
 			            	{
 			            		try {
-			    					Main.modifyPrimaryStage(Main.sceneCreate("jeuScene.fxml",
-			    							JeuScene.class), Main.title);
-			    					Main.enPartie = false;
+			    					modifyStageJeuScene();
 			    				} catch(Exception ex) {
 			    					ex.printStackTrace();
 			    				}
@@ -198,26 +260,26 @@ public class BarreOutils {
 			if(bId.equals("_optionsButton"))
 			{
 				
-				Main.primaryStage.getScene().getRoot().lookupAll(".button").forEach(node -> {
+				primaryStage.getScene().getRoot().lookupAll(".button").forEach(node -> {
 		            if (node instanceof Button && !(((Button)node).getText().isEmpty())) {
 		            	if(((Button)node).getStyle().contains("-fx-background-color")) {
-		            		((Button)node).setStyle("-fx-background-color: #F9EB60; -fx-font-size: " + Main.options.getFontSize());
+		            		((Button)node).setStyle("-fx-background-color: #F9EB60; -fx-font-size: " + options.getFontSize());
 		            	}
 		            	else {
-			                ((Button)node).setStyle("-fx-font-size: " + Main.options.getFontSize());
+			                ((Button)node).setStyle("-fx-font-size: " + options.getFontSize());
 		            	}
 		            }
 		        });
 
-				Main.primaryStage.getScene().getRoot().lookupAll(".label").forEach(node -> {
+				primaryStage.getScene().getRoot().lookupAll(".label").forEach(node -> {
 		        	if (node instanceof Label) {
 		        		if (((Label)node).getStyle().contains("-fx-background-color")) {
-			            	((Label)node).setStyle("-fx-font-weight: bold; -fx-background-color: white; -fx-font-size: " + Main.options.getFontSize());
+			            	((Label)node).setStyle("-fx-font-weight: bold; -fx-background-color: white; -fx-font-size: " + options.getFontSize());
 		        		}
 			            else if (((Label)node).getStyle().contains("-fx-font-weight")) {
-			            	((Label)node).setStyle("-fx-font-weight: bold; -fx-font-size: " + Main.options.getFontSize());
+			            	((Label)node).setStyle("-fx-font-weight: bold; -fx-font-size: " + options.getFontSize());
 		        		} else {
-			            	((Label)node).setStyle("-fx-font-size: " + Main.options.getFontSize());
+			            	((Label)node).setStyle("-fx-font-size: " + options.getFontSize());
 		        		}
 		            }
 		        });
@@ -229,9 +291,9 @@ public class BarreOutils {
 	
 	@FXML private void initialize() {
 		_title.setStyle("-fx-font-weight: bold; -fx-font-size: "
-						+ Main.options.getFontSize());
+						+ options.getFontSize());
 		
-		if(Main.options.getDarkMode())
+		if(options.getDarkMode())
 		{
 			ArrayList<ImageView> imgButtons = new ArrayList<>(List.of(
 					_rejouerButtonImageView,
@@ -244,9 +306,9 @@ public class BarreOutils {
 				String nomDarkMode = (((ImageView)node).getImage().getUrl());
         		nomDarkMode = nomDarkMode.substring(nomDarkMode.lastIndexOf("/") + 1)
         						.split("\\.")[0] + "DarkMode.png";
-        		if (Main.class.getResource(Main.imagePath + nomDarkMode) != null) {
+        		if (Main.class.getResource("/resources/images/" + nomDarkMode) != null) {
 	            	((ImageView)node).setImage(new Image(Main.class.getResource(
-	            			Main.imagePath + nomDarkMode).toString()));
+	            			"/resources/images/" + nomDarkMode).toString()));
         		}
 			}
 		}

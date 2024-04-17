@@ -12,41 +12,34 @@ import javafx.scene.image.ImageView;
 import javafx.scene.control.RadioButton;
 import javafx.scene.layout.HBox;
 import javafx.scene.text.Font;
+import javafx.stage.Stage;
 
 public class OptionsBoiteDeDialogue {
 	@FXML Slider _slider;
 	@FXML CheckBox _modeSombreCheckBox;
 	@FXML Label _testSizeLabel;
 	@FXML HBox _radioButtonsHBox;
-    private boolean darkMode = false;
-    private double fontSize = 14;
-    
-    public boolean getDarkMode()
-    {
-    	return darkMode;
-    }
-
-    public double getFontSize()
-    {
-    	return fontSize;
-    }
-    
-    public void setDarkMode(boolean darkMode)
-    {
-    	this.darkMode = darkMode;
-    }
-
-    public void setFontSize(double fontSize)
-    {
-    	this.fontSize = fontSize;
-    }
+	private final String title = "Pierre Feuille Ciseaux";
+	private final static String fxmlPath = "/resources/fxml/";
+	private final static String imagePath = "/resources/images/";
+	private final static String cssPath = "/resources/css/";
+	private Stage primaryStage;
+	private GestionJeu jeu;
+	private GestionOptions options;
+	
+	public OptionsBoiteDeDialogue(Stage primaryStage, GestionJeu jeu, GestionOptions options)
+	{
+		this.primaryStage = primaryStage;
+		this.jeu = jeu;
+		this.options = options;
+	}
     
     @FXML private void turnDarkMode() {    	
     	if(_modeSombreCheckBox.isSelected())
-    		darkMode = true;
+    		options.setDarkMode(true);
     	else
-            darkMode = false;
-		changerModeSombre(Main.primaryStage.getScene());
+    		options.setDarkMode(false);
+		changerModeSombre(primaryStage.getScene());
     }
     
 	@FXML private void testSliderValue() {
@@ -62,28 +55,28 @@ public class OptionsBoiteDeDialogue {
             value = value - (value % gap);
         }
         _slider.setValue(value);
-        fontSize = value*14/10;
-        _testSizeLabel.setFont(new Font(fontSize));
+		options.setFontSize(value*14/10);
+        _testSizeLabel.setFont(new Font(options.getFontSize()));
     }
 	
 	@FXML private void changerNbVies(ActionEvent e) {
-		Main.jeu.set_maxPointsGagnants(Integer.valueOf(((RadioButton)e.getSource()).getText()));
+		jeu.set_maxPointsGagnants(Integer.valueOf(((RadioButton)e.getSource()).getText()));
 	}
 	
 	public void changerModeSombre(Scene scene) {
-		if(darkMode)
+		if(options.getDarkMode())
 		{
     		scene	.getStylesheets().add(getClass()
-    				.getResource(Main.cssPath + "darkMode.css").toExternalForm());
+    				.getResource(cssPath + "darkMode.css").toExternalForm());
     		
     		scene.getRoot().lookupAll(".imageview").forEach(node -> {
 	        	if (node instanceof ImageView && ((ImageView)node).getImage() != null) {
 	        		String nomDarkMode = (((ImageView)node).getImage().getUrl());
 	        		nomDarkMode = nomDarkMode.substring(nomDarkMode.lastIndexOf("/") + 1)
 	        						.split("\\.")[0] + "DarkMode.png";
-	        		if (Main.class.getResource(Main.imagePath + nomDarkMode) != null) {
+	        		if (Main.class.getResource(imagePath + nomDarkMode) != null) {
 		            	((ImageView)node).setImage(new Image(Main.class.getResource(
-		            			Main.imagePath + nomDarkMode).toString()));
+		            			imagePath + nomDarkMode).toString()));
 	        		}
 	            }
 	        });
@@ -106,12 +99,12 @@ public class OptionsBoiteDeDialogue {
 	}
 	
 	@FXML private void initialize() {
-		_modeSombreCheckBox.setSelected(darkMode);
-		_slider.setValue(fontSize*10/14);
-		_testSizeLabel.setFont(new Font(fontSize));
+		_modeSombreCheckBox.setSelected(options.getDarkMode());
+		_slider.setValue(options.getFontSize()*10/14);
+		_testSizeLabel.setFont(new Font(options.getFontSize()));
 
 		for (Node node : _radioButtonsHBox.getChildren()) {
-            if(((RadioButton)node).getText().equals(String.valueOf(Main.jeu.get_maxPointsGagnants())))
+            if(((RadioButton)node).getText().equals(String.valueOf(jeu.get_maxPointsGagnants())))
             {
             	((RadioButton)node).setSelected(true);
             }

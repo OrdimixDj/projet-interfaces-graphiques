@@ -8,11 +8,19 @@ import javafx.scene.Node;
 import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 import javafx.scene.layout.HBox;
 
 public class InformationsBoiteDeDialogue {
 	@FXML private Label _informationsTitleLabel;
 	@FXML private VBox _informationsVBox;
+	private GestionOptions options;
+	
+	public InformationsBoiteDeDialogue(GestionOptions options)
+	{
+		this.options = options;
+	}
+	
 	@FXML private void hyperlinkClicked(ActionEvent ev) {
 		String hId = ((Hyperlink)ev.getSource()).getId();
 		try {
@@ -31,10 +39,10 @@ public class InformationsBoiteDeDialogue {
 			case 1:
 				for (Node node : ((VBox)box).getChildren()) {
 		            if (node instanceof Label) {
-		            	((Label)node).setStyle("-fx-font-size: " + Main.options.getFontSize());
+		            	((Label)node).setStyle("-fx-font-size: " + options.getFontSize());
 		            }
 		            else if(node instanceof Hyperlink) {
-		            	((Hyperlink)node).setStyle("-fx-font-size: " + Main.options.getFontSize());
+		            	((Hyperlink)node).setStyle("-fx-font-size: " + options.getFontSize());
 		            }
 		            else if(node instanceof VBox) {
 		            	recursiveSizeChange(node, 1);
@@ -48,10 +56,10 @@ public class InformationsBoiteDeDialogue {
 			case 2:
 				for (Node node : ((HBox)box).getChildren()) {
 		            if (node instanceof Label) {
-		            	((Label)node).setStyle("-fx-font-size: " + Main.options.getFontSize());
+		            	((Label)node).setStyle("-fx-font-size: " + options.getFontSize());
 		            }
 		            else if(node instanceof Hyperlink) {
-		            	((Hyperlink)node).setStyle("-fx-font-size: " + Main.options.getFontSize());
+		            	((Hyperlink)node).setStyle("-fx-font-size: " + options.getFontSize());
 		            }
 		            else if(node instanceof VBox) {
 		            	recursiveSizeChange(node, 1);
@@ -65,7 +73,7 @@ public class InformationsBoiteDeDialogue {
 	}
 	
 	@FXML private void initialize() {
-		_informationsTitleLabel.setStyle("-fx-font-weight: bold; -fx-font-size: " + Main.options.getFontSize()*24/10);
+		_informationsTitleLabel.setStyle("-fx-font-weight: bold; -fx-font-size: " + options.getFontSize()*24/10);
 		recursiveSizeChange(_informationsVBox, 1);
 	}
 }

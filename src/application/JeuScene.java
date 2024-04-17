@@ -16,6 +16,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
+import javafx.stage.Stage;
 
 public class JeuScene {
 	@FXML private BorderPane _root;
@@ -29,40 +30,34 @@ public class JeuScene {
 	@FXML private ImageView _choixJoueurImageView;
 	@FXML private ImageView _choixOrdiImageView;
 	@FXML private ImageView _eclairDeZeus;
+	private Stage primaryStage;
+	private GestionJeu jeu;
+	private GestionOptions options;
+	
+	public JeuScene(Stage primaryStage, GestionJeu jeu, GestionOptions options)
+	{
+		this.primaryStage = primaryStage;
+		this.jeu = jeu;
+		this.options = options;
+	}
 	
 	@FXML private void choixJoueurClicked(ActionEvent e) {
-		if(!Main.enPartie) {
+		if(jeu.get_pointsJoueur() == 0 && jeu.get_pointsOrdi() == 0) {
 			_eclairDeZeus.setVisible(true);
 			_instructionsLabel.setPadding(new Insets(0,40,0,0));
-			Main.enPartie = true;
-			Main.jeu.Init();
+			jeu.Init();
 		}
 		
-		String bId = ((Button)e.getSource()).getId();
+		String bId = ((Button)e.getSource()).getId().split("_")[1];
 
-		switch (bId) {
-			case "_pierreButton":
-				Main.jeu.set_nombreJoueur(2);
-				_choixJoueurImageView.setImage(new Image(Main.class
-		        		.getResource("/resources/images/pierre.png").toString()));
-				break;
-				
-			case "_feuilleButton":
-				Main.jeu.set_nombreJoueur(1);
-				_choixJoueurImageView.setImage(new Image(Main.class
-		        		.getResource("/resources/images/feuille.png").toString()));
-				break;
-				
-			case "_ciseauxButton":
-				Main.jeu.set_nombreJoueur(0);
-				_choixJoueurImageView.setImage(new Image(Main.class
-		        		.getResource("/resources/images/ciseaux.png").toString()));
-				break;
-		}
+		jeu.set_nombreJoueur(Integer.valueOf(bId));
+		_choixJoueurImageView.setImage(new Image(Main.class
+        		.getResource("/resources/images/" + jeu.get_choix(Integer.valueOf(bId))
+        		.toLowerCase() + ".png").toString()));
 		
-		Main.jeu.ChoixOrdinateur();
+		jeu.ChoixOrdinateur();
 		
-		switch (Main.jeu.get_nombreOrdi()) {
+		switch (jeu.get_nombreOrdi()) {
 		case 0: // ciseaux
 			_choixOrdiImageView.setImage(new Image(Main.class
 	        		.getResource("/resources/images/ciseaux.png").toString()));
@@ -82,13 +77,60 @@ public class JeuScene {
 		//retourne -1 si l'ordinateur gagne la manche
 		//          0 si égalité
 		//          1 si le joueur gagne la manche
-		int resultManche = Main.jeu.CalculerPoints();
+		int resultManche = jeu.CaculerPoints();
 		modifierAffichageCoeurs(resultManche);
 		modifierAffichageInstructions(resultManche);
 		
-		if(Main.jeu.Gagnant()) {
+		if(jeu.Gagnant()) {
 			try {
-		        Main.modifyPrimaryStage(Main.sceneCreate("finJeuScene.fxml", FinJeuScene.class), Main.title);
+		        FXMLLoader fxmlLoader = null;
+		        try {
+		            fxmlLoader = new FXMLLoader(Main.class.getResource(
+		            		"/resources/fxml/finJeuScene.fxml"));
+		            fxmlLoader.setController(new FinJeuScene(primaryStage, jeu, options));
+		        } catch (Exception ev) {
+		            System.err.println("Error during FXML load");
+		            ev.printStackTrace();
+		        }
+		        
+		        Scene finJeuScene = new Scene(fxmlLoader.load());
+		        
+		        if(options.getDarkMode())
+				{
+		        	finJeuScene	.getStylesheets().add(getClass()
+		    					.getResource("/resources/css/darkMode.css").toExternalForm());
+		    		
+		        	finJeuScene.getRoot().lookupAll(".imageview").forEach(node -> {
+			        	if (node instanceof ImageView && ((ImageView)node).getImage() != null) {
+			        		String nomDarkMode = (((ImageView)node).getImage().getUrl());
+			        		nomDarkMode = nomDarkMode.substring(nomDarkMode.lastIndexOf("/") + 1)
+			        						.split("\\.")[0] + "DarkMode.png";
+			        		if (Main.class.getResource("/resources/images/" + nomDarkMode) != null) {
+				            	((ImageView)node).setImage(new Image(Main.class.getResource(
+				            			"/resources/images/" + nomDarkMode).toString()));
+			        		}
+			            }
+			        });
+				}
+		    	else
+		    	{
+		    		finJeuScene.getStylesheets().clear();
+				
+		    		finJeuScene.getRoot().lookupAll(".imageview").forEach(node -> {
+			        	if (node instanceof ImageView && ((ImageView)node).getImage() != null) {
+			        		String nomDarkMode = (((ImageView)node).getImage().getUrl());
+			        		
+			        		if (nomDarkMode.contains("DarkMode.png")) {
+			        			nomDarkMode = nomDarkMode.replace("DarkMode.png", ".png");
+				            	((ImageView)node).setImage(new Image(nomDarkMode));
+			        		}
+			            }
+			        });
+		    	}
+		        
+		        primaryStage.setScene(finJeuScene);
+		        primaryStage.setTitle("Pierre Feuille Ciseaux");
+		        primaryStage.sizeToScene();
 	        } catch (Exception ev) {
 	            System.err.println("Error during FXML load");
 	            ev.printStackTrace();
@@ -101,7 +143,7 @@ public class JeuScene {
 		String perdant = ""; int numCoeur = -1;
 		if (gagnantManche == -1) {
 			perdant = "Joueur";
-			numCoeur = Main.jeu.get_maxPointsGagnants() - Main.jeu.get_pointsOrdi() + 1;
+			numCoeur = jeu.get_maxPointsGagnants() - jeu.get_pointsOrdi() + 1;
 						
 			for (Node image : _viesJoueurLigne1HBox.getChildren()) {
 	            if(image.getId().equals("_vie" + numCoeur + perdant))
@@ -119,7 +161,7 @@ public class JeuScene {
 		}
 		else if (gagnantManche == 1) {
 			perdant = "Ordi";
-			numCoeur = Main.jeu.get_maxPointsGagnants() - Main.jeu.get_pointsJoueur() + 1;
+			numCoeur = jeu.get_maxPointsGagnants() - jeu.get_pointsJoueur() + 1;
 			
 			for (Node image : _viesOrdiLigne1HBox.getChildren()) {
 	            if(image.getId().equals("_vie" + numCoeur + perdant))
@@ -146,7 +188,7 @@ public class JeuScene {
 		else
 		{
 			String texteFinManche = "";
-			switch (Main.jeu.get_nombreJoueur() + Main.jeu.get_nombreOrdi()) {
+			switch (jeu.get_nombreJoueur() + jeu.get_nombreOrdi()) {
 				case 1: // ciseaux contre feuille
 					texteFinManche = "Les ciseaux\ndécoupent la feuille\n";
 					break;
@@ -171,15 +213,22 @@ public class JeuScene {
 	}
 	
 	@FXML private void initialize() {
-		Main.ajouterBarreDoutils(_root);
+		try {
+            FXMLLoader loader = new FXMLLoader(Main.class.getResource("/resources/fxml/barreOutils.fxml"));
+            loader.setController(new BarreOutils("jeuScene.fxml", primaryStage, jeu, options));
+            VBox barreOutils = loader.load();
+            _root.setTop(barreOutils);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
         
-        Main.jeu.set_maxPointsGagnants(Main.jeu.get_maxPointsGagnants());
+        jeu.set_maxPointsGagnants(jeu.get_maxPointsGagnants());
 
-    	_joueurLabel.setFont(new Font(Main.options.getFontSize()));
-    	_ordiLabel.setFont(new Font(Main.options.getFontSize()));
-    	_instructionsLabel.setFont(new Font(Main.options.getFontSize()));
+    	_joueurLabel.setFont(new Font(options.getFontSize()));
+    	_ordiLabel.setFont(new Font(options.getFontSize()));
+    	_instructionsLabel.setFont(new Font(options.getFontSize()));
     	
-    	switch (Main.jeu.get_maxPointsGagnants()) { // 10 vies par défaut, rien à faire donc
+    	switch (jeu.get_maxPointsGagnants()) { // 10 vies par défaut, rien à faire donc
     		case 1:
     			
     			for (Node image : _viesJoueurLigne1HBox.getChildren()) {

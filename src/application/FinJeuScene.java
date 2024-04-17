@@ -1,18 +1,17 @@
 package application;
 
-import java.util.Optional;
-
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
+import javafx.stage.Stage;
 
 public class FinJeuScene {
 	@FXML private BorderPane _root;
@@ -23,16 +22,37 @@ public class FinJeuScene {
 	@FXML private ImageView _resultatOrdiImageView;
 	@FXML private ImageView _johnCenaImageView;
 	@FXML private Button _rejouerButton;
+	private final String title = "Pierre Feuille Ciseaux";
+	private final static String fxmlPath = "/resources/fxml/";
+	private final static String imagePath = "/resources/images/";
+	private final static String cssPath = "/resources/css/";
+	private Stage primaryStage;
+	private GestionJeu jeu;
+	private GestionOptions options;
+	
+	public FinJeuScene(Stage primaryStage, GestionJeu jeu, GestionOptions options)
+	{
+		this.primaryStage = primaryStage;
+		this.jeu = jeu;
+		this.options = options;
+	}
 
 	@FXML private void initialize() {
-		Main.ajouterBarreDoutils(_root);
+		try {
+            FXMLLoader loader = new FXMLLoader(Main.class.getResource(fxmlPath + "barreOutils.fxml"));
+            loader.setController(new BarreOutils("finJeuScene.fxml", primaryStage, jeu, options));
+            VBox barreOutils = loader.load();
+            _root.setTop(barreOutils);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
         
-    	_annonceGagnantsLabel.setFont(new Font(Main.options.getFontSize()));
-    	_rejouerButton.setFont(new Font(Main.options.getFontSize()));
-    	_joueurLabel.setFont(new Font(Main.options.getFontSize()));
-    	_ordiLabel.setFont(new Font(Main.options.getFontSize()));
+    	_annonceGagnantsLabel.setFont(new Font(options.getFontSize()));
+    	_rejouerButton.setFont(new Font(options.getFontSize()));
+    	_joueurLabel.setFont(new Font(options.getFontSize()));
+    	_ordiLabel.setFont(new Font(options.getFontSize()));
     	
-    	if(Main.jeu.JoueurGagne())
+    	if(jeu.JoueurGagne())
     	{
     		_resultatJoueurImageView.setImage(new Image(Main.class
 	        		.getResource("/resources/images/trophee.png").toString()));
@@ -41,7 +61,7 @@ public class FinJeuScene {
     		
     		String nbViesRestantesText = "";
     		
-    		int nbViesRestantes = (Main.jeu.get_maxPointsGagnants() - Main.jeu.get_pointsOrdi());
+    		int nbViesRestantes = (jeu.get_maxPointsGagnants() - jeu.get_pointsOrdi());
     		if (nbViesRestantes == 1)
     			nbViesRestantesText = "1 VIE RESTANTE";
     		else
@@ -60,7 +80,7 @@ public class FinJeuScene {
 
     		String nbViesRestantesText = "";
     		
-    		int nbViesRestantes = (Main.jeu.get_maxPointsGagnants() - Main.jeu.get_pointsJoueur());
+    		int nbViesRestantes = (jeu.get_maxPointsGagnants() - jeu.get_pointsJoueur());
     		if (nbViesRestantes == 1)
     			nbViesRestantesText = "1 VIE RESTANTE";
     		else
@@ -73,14 +93,57 @@ public class FinJeuScene {
     		_johnCenaImageView.setImage(new Image(Main.class.getResource("/resources/images/johnCenaSeum.png").toString()));
     	}
     	
-    	Main.enPartie = false;
         Platform.runLater(_root::requestFocus);
     }
 	
 	@FXML private void boutonRejouer() {
 		try {
-			Main.modifyPrimaryStage(Main.sceneCreate("jeuScene.fxml",
-					JeuScene.class), Main.title);
+			FXMLLoader fxmlLoader = null;
+	        try {
+	            fxmlLoader = new FXMLLoader(Main.class.getResource("/resources/fxml/jeuScene.fxml"));
+	            fxmlLoader.setController(new JeuScene(primaryStage, jeu, options));
+	        } catch (Exception e) {
+	            System.err.println("Error during FXML load");
+	        }
+	        
+	        Scene jeuScene = new Scene(fxmlLoader.load());
+	        
+	        if(options.getDarkMode())
+			{
+	        	jeuScene	.getStylesheets().add(getClass()
+	    				.getResource("/resources/css/darkMode.css").toExternalForm());
+	    		
+	        	jeuScene.getRoot().lookupAll(".imageview").forEach(node -> {
+		        	if (node instanceof ImageView && ((ImageView)node).getImage() != null) {
+		        		String nomDarkMode = (((ImageView)node).getImage().getUrl());
+		        		nomDarkMode = nomDarkMode.substring(nomDarkMode.lastIndexOf("/") + 1)
+		        						.split("\\.")[0] + "DarkMode.png";
+		        		if (Main.class.getResource("/resources/images/" + nomDarkMode) != null) {
+			            	((ImageView)node).setImage(new Image(Main.class.getResource(
+			            			"/resources/images/" + nomDarkMode).toString()));
+		        		}
+		            }
+		        });
+			}
+	    	else
+	    	{
+	    		jeuScene.getStylesheets().clear();
+			
+	    		jeuScene.getRoot().lookupAll(".imageview").forEach(node -> {
+		        	if (node instanceof ImageView && ((ImageView)node).getImage() != null) {
+		        		String nomDarkMode = (((ImageView)node).getImage().getUrl());
+		        		
+		        		if (nomDarkMode.contains("DarkMode.png")) {
+		        			nomDarkMode = nomDarkMode.replace("DarkMode.png", ".png");
+			            	((ImageView)node).setImage(new Image(nomDarkMode));
+		        		}
+		            }
+		        });
+	    	}
+	        
+	        primaryStage.setScene(jeuScene);
+	        primaryStage.setTitle(title);
+	        primaryStage.sizeToScene();
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

@@ -15,3 +15,7 @@
 .label {
     -fx-text-fill: white;
 }
+
+#_annonceGagnantsLabel, #_joueurLabel, #_ordiLabel {
+	-fx-background-color: #696969
+}

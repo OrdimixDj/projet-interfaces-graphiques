@@ -3,7 +3,9 @@ package application;
 import java.util.ArrayList;
 import java.util.Random;
 
+
 public class GestionJeu {
+	
 	//Points de l'ordinateur
 	private int _pointsOrdi;
 	
@@ -27,8 +29,7 @@ public class GestionJeu {
 	//Ciseaux = 0 ; Feuille = 1 ; Pierre = 2
 	private  ArrayList<String> choix;
 
-	//Nom du joueur
-	private String nomJoueur;
+
 
     
 	///////////////////////////////////////////////////////////////////////////////////////////////
@@ -45,7 +46,6 @@ public class GestionJeu {
     	this.choix.add("Ciseaux"); 
     	this.choix.add("Feuille"); 
     	this.choix.add("Pierre"); 
-    	this.nomJoueur = "";
     }
     
     
@@ -164,21 +164,6 @@ public class GestionJeu {
 		return this.choix.get(n);
 	}
 	
-    /**
-	 * @return the nomJoueur
-	 */
-    public String getNomJoueur() {
-		return nomJoueur;
-	}
-
-
-    /**
-	 * @param nomJoueur the nomJoueur to set
-	 */
-    public void setNomJoueur(String nomJoueur) {
-		this.nomJoueur = nomJoueur;
-	}
-    
 	///////////////////////////////////////////////////////////////////////////////////////////////
     //Gestion du jeu
 	///////////////////////////////////////////////////////////////////////////////////////////////
@@ -204,7 +189,8 @@ public class GestionJeu {
 		this._nombreOrdi = this._alea.nextInt(3);		
 	}
 
-	public int CalculerPoints() {
+
+	public int CaculerPoints() {
 		//mise à jour des points
 		//retourne -1 si l'ordinateur gagne la manche
 		//          0 si égalité
@@ -235,8 +221,6 @@ public class GestionJeu {
 					}
 					break;
 		}		
-		return res;
-				
+		return res;		
 	}
-	
 }
