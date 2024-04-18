@@ -21,7 +21,7 @@
          <children>
             <StackPane>
                <children>
-                  <Rectangle fx:id="_rectangle" arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="224.0" stroke="BLACK" strokeType="INSIDE" width="650.0" StackPane.alignment="TOP_CENTER" />
+                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="224.0" stroke="BLACK" strokeType="INSIDE" styleClass="rectangle" width="650.0" StackPane.alignment="TOP_CENTER" />
                   <ImageView fitHeight="294.0" fitWidth="646.0" pickOnBounds="true" preserveRatio="true" styleClass="imageview" StackPane.alignment="TOP_CENTER">
                      <image>
                         <Image url="@../images/confettis.png" />

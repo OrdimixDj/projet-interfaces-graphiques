@@ -1,34 +1,26 @@
 package application;
 	
-import java.io.IOException;
-
 import javafx.application.Application;
-import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.stage.Stage;
 import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.VBox;
 
 public class Main extends Application {
 	private final String title = "Pierre Feuille Ciseaux";
 	private final static String fxmlPath = "/resources/fxml/";
 	private final static String imagePath = "/resources/images/";
 	private final static String cssPath = "/resources/css/";
-	
 
 	@Override
 	public void start(Stage primaryStage) {
-		GestionJeu jeu = new GestionJeu();
 		GestionOptions options = new GestionOptions();
-		
 		try {
 			FXMLLoader fxmlLoader = null;
 	        try {
 	            fxmlLoader = new FXMLLoader(Main.class.getResource(fxmlPath + "introPage.fxml"));
-	            fxmlLoader.setController(new IntroPage(primaryStage, jeu, options));
+	            fxmlLoader.setController(new IntroPage(primaryStage, options));
 	        } catch (Exception e) {
 	            System.err.println("Error during FXML load");
 	        }

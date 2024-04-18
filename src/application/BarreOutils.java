@@ -23,6 +23,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 public class BarreOutils {
@@ -40,7 +41,6 @@ public class BarreOutils {
 	private GestionJeu jeu;
 	private GestionOptions options;
 	
-	
 	public BarreOutils(String fxmlScene, Stage primaryStage, GestionJeu jeu, GestionOptions options) {
 		this.fxmlScene = fxmlScene;
 		this.options = options;
@@ -52,7 +52,7 @@ public class BarreOutils {
 		FXMLLoader fxmlLoader = null;
         try {
             fxmlLoader = new FXMLLoader(Main.class.getResource(fxmlPath + "jeuScene.fxml"));
-            fxmlLoader.setController(new JeuScene(primaryStage, jeu, options));
+            fxmlLoader.setController(new JeuScene(primaryStage, new GestionJeu(), options));
         } catch (Exception e) {
             System.err.println("Error during FXML load");
         }
@@ -138,8 +138,23 @@ public class BarreOutils {
 		dialog.setHeaderText("Action irréversible");
 		dialog.setContentText(contentText);
 
+		
+        Label label = new Label(contentText);
+        label.setWrapText(true);
+
+        VBox vbox = new VBox();
+        vbox.getChildren().add(label);
+
+        dialog.getDialogPane().setContent(vbox);
+		
 		dialog.getDialogPane().setStyle("-fx-font-size: " + options.getFontSize());
 
+		if(options.getDarkMode())
+        {
+        	dialog.getDialogPane()	.getStylesheets().add(getClass()
+									.getResource(cssPath + "darkMode.css").toExternalForm());
+        }
+		
 		return dialog.showAndWait();
 	}
 	
@@ -152,7 +167,7 @@ public class BarreOutils {
 			HBox root = new HBox();
 			
 	        Image image = new Image(Main.class
-	        		.getResource("/resources/images/hommeTriste.png").toString());
+	        		.getResource(imagePath + "hommeTriste.png").toString());
 	        ImageView imageView = new ImageView(image);
 
 	        imageView.setFitHeight(150);
@@ -177,6 +192,11 @@ public class BarreOutils {
 			Button acceptButton = (Button)dialog.getDialogPane().lookupButton(buttonTypeOk);
 	        acceptButton.setStyle("-fx-background-color: red; -fx-text-fill: white;");
 			
+	        if(options.getDarkMode())
+	        {
+	        	dialog.getDialogPane()	.getStylesheets().add(getClass()
+    									.getResource(cssPath + "darkMode.css").toExternalForm());
+	        }
 
 	        Optional<ButtonType> reponse = dialog.showAndWait();
 			
@@ -209,7 +229,7 @@ public class BarreOutils {
 			else // if(bId.equals("_optionsButton")
 			{
 				 fxmlLoader = new FXMLLoader(Main.class.getResource(
-	            			"/resources/fxml/optionsBoiteDeDialogue.fxml"));
+	            			fxmlPath + "optionsBoiteDeDialogue.fxml"));
 		         fxmlLoader.setController(new OptionsBoiteDeDialogue(primaryStage, jeu, options));
 				 dialog.setTitle("Options");
 				 DialogPane dialogPane = dialog.getDialogPane();
@@ -248,12 +268,17 @@ public class BarreOutils {
 			    				}
 			            	}
 			            }
-			            
 			            dialog.close();
 			     });
 			}
 			
 	        dialog.getDialogPane().setContent((BorderPane)fxmlLoader.load());
+	        
+	        if(options.getDarkMode())
+	        {
+	        	dialog.getDialogPane()	.getStylesheets().add(getClass()
+    									.getResource(cssPath + "darkMode.css").toExternalForm());
+	        }
 
 			dialog.showAndWait();
 			
@@ -306,9 +331,9 @@ public class BarreOutils {
 				String nomDarkMode = (((ImageView)node).getImage().getUrl());
         		nomDarkMode = nomDarkMode.substring(nomDarkMode.lastIndexOf("/") + 1)
         						.split("\\.")[0] + "DarkMode.png";
-        		if (Main.class.getResource("/resources/images/" + nomDarkMode) != null) {
+        		if (Main.class.getResource(imagePath + nomDarkMode) != null) {
 	            	((ImageView)node).setImage(new Image(Main.class.getResource(
-	            			"/resources/images/" + nomDarkMode).toString()));
+	            			imagePath + nomDarkMode).toString()));
         		}
 			}
 		}

@@ -31,7 +31,7 @@
                   <Insets />
                </VBox.margin>
             </Label>
-            <Line endX="100.0" startX="-350.0">
+            <Line endX="100.0" startX="-350.0" styleClass="line">
                <VBox.margin>
                   <Insets bottom="50.0" left="50.0" right="50.0" top="50.0" />
                </VBox.margin>

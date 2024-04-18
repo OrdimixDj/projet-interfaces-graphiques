@@ -15,15 +15,19 @@ import javafx.stage.Stage;
 public class IntroPage {
 	@FXML private BorderPane _root;
 	@FXML private Button _startButton;
+	private final String title = "Pierre Feuille Ciseaux";
+	private final static String fxmlPath = "/resources/fxml/";
+	private final static String imagePath = "/resources/images/";
+	private final static String cssPath = "/resources/css/";
 	private Stage primaryStage;
 	private GestionJeu jeu;
 	private GestionOptions options;
 	
-	public IntroPage(Stage primaryStage, GestionJeu jeu, GestionOptions options)
+	public IntroPage(Stage primaryStage, GestionOptions options)
 	{
 		this.primaryStage = primaryStage;
-		this.jeu = jeu;
 		this.options = options;
+		jeu = new GestionJeu();
 	}
 	
 	@FXML private void startButtonClicked() {
@@ -31,7 +35,7 @@ public class IntroPage {
 	        
 	        FXMLLoader fxmlLoader = null;
 	        try {
-	            fxmlLoader = new FXMLLoader(Main.class.getResource("/resources/fxml/jeuScene.fxml"));
+	            fxmlLoader = new FXMLLoader(Main.class.getResource(fxmlPath + "jeuScene.fxml"));
 	            fxmlLoader.setController(new JeuScene(primaryStage, jeu, options));
 	        } catch (Exception e) {
 	            System.err.println("Error during FXML load");
@@ -42,16 +46,16 @@ public class IntroPage {
 	        if(options.getDarkMode())
 			{
 	        	jeuScene	.getStylesheets().add(getClass()
-	    				.getResource("/resources/css/darkMode.css").toExternalForm());
+	    				.getResource(cssPath + "darkMode.css").toExternalForm());
 	    		
 	        	jeuScene.getRoot().lookupAll(".imageview").forEach(node -> {
 		        	if (node instanceof ImageView && ((ImageView)node).getImage() != null) {
 		        		String nomDarkMode = (((ImageView)node).getImage().getUrl());
 		        		nomDarkMode = nomDarkMode.substring(nomDarkMode.lastIndexOf("/") + 1)
 		        						.split("\\.")[0] + "DarkMode.png";
-		        		if (Main.class.getResource("/resources/images/" + nomDarkMode) != null) {
+		        		if (Main.class.getResource(imagePath + nomDarkMode) != null) {
 			            	((ImageView)node).setImage(new Image(Main.class.getResource(
-			            			"/resources/images/" + nomDarkMode).toString()));
+			            			imagePath + nomDarkMode).toString()));
 		        		}
 		            }
 		        });
@@ -73,7 +77,7 @@ public class IntroPage {
 	    	}
 	        
 	        primaryStage.setScene(jeuScene);
-	        primaryStage.setTitle("Pierre Feuille Ciseaux");
+	        primaryStage.setTitle(title);
 	        primaryStage.sizeToScene();
 		} catch(Exception e) {
 			e.printStackTrace();
@@ -82,7 +86,7 @@ public class IntroPage {
 	
 	@FXML private void initialize() {
 		try {
-            FXMLLoader loader = new FXMLLoader(Main.class.getResource("/resources/fxml/barreOutils.fxml"));
+            FXMLLoader loader = new FXMLLoader(Main.class.getResource(fxmlPath + "barreOutils.fxml"));
             loader.setController(new BarreOutils("introPage.fxml", primaryStage, jeu, options));
             VBox barreOutils = loader.load();
             _root.setTop(barreOutils);

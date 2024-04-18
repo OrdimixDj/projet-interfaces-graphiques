@@ -14,7 +14,6 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
@@ -30,6 +29,10 @@ public class JeuScene {
 	@FXML private ImageView _choixJoueurImageView;
 	@FXML private ImageView _choixOrdiImageView;
 	@FXML private ImageView _eclairDeZeus;
+	private final String title = "Pierre Feuille Ciseaux";
+	private final static String fxmlPath = "/resources/fxml/";
+	private final static String imagePath = "/resources/images/";
+	private final static String cssPath = "/resources/css/";
 	private Stage primaryStage;
 	private GestionJeu jeu;
 	private GestionOptions options;
@@ -52,27 +55,14 @@ public class JeuScene {
 
 		jeu.set_nombreJoueur(Integer.valueOf(bId));
 		_choixJoueurImageView.setImage(new Image(Main.class
-        		.getResource("/resources/images/" + jeu.get_choix(Integer.valueOf(bId))
+        		.getResource(imagePath + jeu.get_choix(Integer.valueOf(bId))
         		.toLowerCase() + ".png").toString()));
 		
 		jeu.ChoixOrdinateur();
 		
-		switch (jeu.get_nombreOrdi()) {
-		case 0: // ciseaux
-			_choixOrdiImageView.setImage(new Image(Main.class
-	        		.getResource("/resources/images/ciseaux.png").toString()));
-			break;
-			
-		case 1: // feuille
-			_choixOrdiImageView.setImage(new Image(Main.class
-	        		.getResource("/resources/images/feuille.png").toString()));
-			break;
-			
-		case 2: // pierre
-			_choixOrdiImageView.setImage(new Image(Main.class
-	        		.getResource("/resources/images/pierre.png").toString()));
-			break;
-		}
+		_choixOrdiImageView.setImage(new Image(Main.class
+        		.getResource(imagePath + jeu.get_choix(jeu.get_nombreOrdi())
+        		+ ".png").toString().toLowerCase()));
 
 		//retourne -1 si l'ordinateur gagne la manche
 		//          0 si égalité
@@ -86,7 +76,7 @@ public class JeuScene {
 		        FXMLLoader fxmlLoader = null;
 		        try {
 		            fxmlLoader = new FXMLLoader(Main.class.getResource(
-		            		"/resources/fxml/finJeuScene.fxml"));
+		            		fxmlPath + "finJeuScene.fxml"));
 		            fxmlLoader.setController(new FinJeuScene(primaryStage, jeu, options));
 		        } catch (Exception ev) {
 		            System.err.println("Error during FXML load");
@@ -98,16 +88,16 @@ public class JeuScene {
 		        if(options.getDarkMode())
 				{
 		        	finJeuScene	.getStylesheets().add(getClass()
-		    					.getResource("/resources/css/darkMode.css").toExternalForm());
+		    					.getResource(cssPath + "darkMode.css").toExternalForm());
 		    		
 		        	finJeuScene.getRoot().lookupAll(".imageview").forEach(node -> {
 			        	if (node instanceof ImageView && ((ImageView)node).getImage() != null) {
 			        		String nomDarkMode = (((ImageView)node).getImage().getUrl());
 			        		nomDarkMode = nomDarkMode.substring(nomDarkMode.lastIndexOf("/") + 1)
 			        						.split("\\.")[0] + "DarkMode.png";
-			        		if (Main.class.getResource("/resources/images/" + nomDarkMode) != null) {
+			        		if (Main.class.getResource(imagePath + nomDarkMode) != null) {
 				            	((ImageView)node).setImage(new Image(Main.class.getResource(
-				            			"/resources/images/" + nomDarkMode).toString()));
+				            			imagePath + nomDarkMode).toString()));
 			        		}
 			            }
 			        });
@@ -129,7 +119,7 @@ public class JeuScene {
 		    	}
 		        
 		        primaryStage.setScene(finJeuScene);
-		        primaryStage.setTitle("Pierre Feuille Ciseaux");
+		        primaryStage.setTitle(title);
 		        primaryStage.sizeToScene();
 	        } catch (Exception ev) {
 	            System.err.println("Error during FXML load");
@@ -214,7 +204,7 @@ public class JeuScene {
 	
 	@FXML private void initialize() {
 		try {
-            FXMLLoader loader = new FXMLLoader(Main.class.getResource("/resources/fxml/barreOutils.fxml"));
+            FXMLLoader loader = new FXMLLoader(Main.class.getResource(fxmlPath + "barreOutils.fxml"));
             loader.setController(new BarreOutils("jeuScene.fxml", primaryStage, jeu, options));
             VBox barreOutils = loader.load();
             _root.setTop(barreOutils);

@@ -10,17 +10,19 @@ import javafx.scene.control.Slider;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.control.RadioButton;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
 public class OptionsBoiteDeDialogue {
-	@FXML Slider _slider;
-	@FXML CheckBox _modeSombreCheckBox;
-	@FXML Label _testSizeLabel;
-	@FXML HBox _radioButtonsHBox;
-	private final String title = "Pierre Feuille Ciseaux";
-	private final static String fxmlPath = "/resources/fxml/";
+	@FXML private BorderPane _root;
+	@FXML private Slider _slider;
+	@FXML private Rectangle _rectangle;
+	@FXML private CheckBox _modeSombreCheckBox;
+	@FXML private Label _testSizeLabel;
+	@FXML private HBox _radioButtonsHBox;
 	private final static String imagePath = "/resources/images/";
 	private final static String cssPath = "/resources/css/";
 	private Stage primaryStage;
@@ -80,6 +82,10 @@ public class OptionsBoiteDeDialogue {
 	        		}
 	            }
 	        });
+    		
+    		_root.getScene()
+    				.getStylesheets().add(getClass()
+					.getResource(cssPath + "darkMode.css").toExternalForm());
 		}
     	else
     	{
@@ -95,6 +101,9 @@ public class OptionsBoiteDeDialogue {
 	        		}
 	            }
 	        });
+    		//_rectangle.setStyle(null);
+    		//_testSizeLabel.setStyle(null);
+    		_root.getScene().getStylesheets().clear();
     	}
 	}
 	

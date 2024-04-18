@@ -55,9 +55,9 @@ public class FinJeuScene {
     	if(jeu.JoueurGagne())
     	{
     		_resultatJoueurImageView.setImage(new Image(Main.class
-	        		.getResource("/resources/images/trophee.png").toString()));
+	        		.getResource(imagePath + "trophee.png").toString()));
     		_resultatOrdiImageView.setImage(new Image(Main.class
-	        		.getResource("/resources/images/teteDeMort.png").toString()));
+	        		.getResource(imagePath + "teteDeMort.png").toString()));
     		
     		String nbViesRestantesText = "";
     		
@@ -69,14 +69,14 @@ public class FinJeuScene {
     		
     		_annonceGagnantsLabel.setText("L'ORDINATEUR EST MORT\nFÉLICITATIONS\nTU REMPORTES LA PARTIE\nAVEC SEULEMENT " + nbViesRestantesText);
     		_rejouerButton.setText("T'AS GAGNÉ, MAIS ÉTAIT-CE DE LA CHANCE OU DU TALENT ?\nPROUVE LE, REFAIS UNE PARTIE !\nCLIQUE ICI POUR REJOUER!!!!");
-    		_johnCenaImageView.setImage(new Image(Main.class.getResource("/resources/images/johnCenaMusclor.png").toString()));
+    		_johnCenaImageView.setImage(new Image(Main.class.getResource(imagePath + "johnCenaMusclor.png").toString()));
     	}
     	else // L'ordinateur gagne
     	{
     		_resultatJoueurImageView.setImage(new Image(Main.class
-	        		.getResource("/resources/images/teteDeMort.png").toString()));
+	        		.getResource(imagePath + "teteDeMort.png").toString()));
     		_resultatOrdiImageView.setImage(new Image(Main.class
-	        		.getResource("/resources/images/trophee.png").toString()));
+	        		.getResource(imagePath + "trophee.png").toString()));
 
     		String nbViesRestantesText = "";
     		
@@ -90,7 +90,7 @@ public class FinJeuScene {
     		_annonceGagnantsLabel.setText("TU ES MORT\nMES CONDOLÉANCES\nTU PERDS LA PARTIE\nL'ORDINATEUR EST LE GRAND GAGNANT\nAVEC SEULEMENT "
     				+ nbViesRestantesText);
     		_rejouerButton.setText("UNE REVANCHE ?\nJE SAIS PAS TOI, MAIS MOI JE FINIS PAS SUR UNE DÉFAITE\nCLIQUE ICI POUR REJOUER!!!!");
-    		_johnCenaImageView.setImage(new Image(Main.class.getResource("/resources/images/johnCenaSeum.png").toString()));
+    		_johnCenaImageView.setImage(new Image(Main.class.getResource(imagePath + "johnCenaSeum.png").toString()));
     	}
     	
         Platform.runLater(_root::requestFocus);
@@ -100,8 +100,8 @@ public class FinJeuScene {
 		try {
 			FXMLLoader fxmlLoader = null;
 	        try {
-	            fxmlLoader = new FXMLLoader(Main.class.getResource("/resources/fxml/jeuScene.fxml"));
-	            fxmlLoader.setController(new JeuScene(primaryStage, jeu, options));
+	            fxmlLoader = new FXMLLoader(Main.class.getResource(fxmlPath + "jeuScene.fxml"));
+	            fxmlLoader.setController(new JeuScene(primaryStage, new GestionJeu(), options));
 	        } catch (Exception e) {
 	            System.err.println("Error during FXML load");
 	        }
@@ -111,16 +111,16 @@ public class FinJeuScene {
 	        if(options.getDarkMode())
 			{
 	        	jeuScene	.getStylesheets().add(getClass()
-	    				.getResource("/resources/css/darkMode.css").toExternalForm());
+	    				.getResource(cssPath + "darkMode.css").toExternalForm());
 	    		
 	        	jeuScene.getRoot().lookupAll(".imageview").forEach(node -> {
 		        	if (node instanceof ImageView && ((ImageView)node).getImage() != null) {
 		        		String nomDarkMode = (((ImageView)node).getImage().getUrl());
 		        		nomDarkMode = nomDarkMode.substring(nomDarkMode.lastIndexOf("/") + 1)
 		        						.split("\\.")[0] + "DarkMode.png";
-		        		if (Main.class.getResource("/resources/images/" + nomDarkMode) != null) {
+		        		if (Main.class.getResource(imagePath + nomDarkMode) != null) {
 			            	((ImageView)node).setImage(new Image(Main.class.getResource(
-			            			"/resources/images/" + nomDarkMode).toString()));
+			            			imagePath + nomDarkMode).toString()));
 		        		}
 		            }
 		        });
