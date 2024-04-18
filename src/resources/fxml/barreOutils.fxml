@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="TOP_CENTER" prefHeight="150.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <HBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="100.0" prefWidth="700.0" spacing="120.0">
+         <children>
+            <Button mnemonicParsing="false" onAction="#boutonRejouer" prefHeight="50.0" prefWidth="50.0">
+               <graphic>
+                  <ImageView fx:id="_rejouerButtonImageView" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" styleClass="imageview">
+                     <image>
+                        <Image url="@../images/boutonRejouer.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <tooltip>
+                  <Tooltip text="Lancer une nouvelle partie" />
+               </tooltip>
+            </Button>
+            <Button fx:id="_optionsButton" layoutX="327.0" layoutY="31.0" mnemonicParsing="false" onAction="#afficherDialog" prefHeight="50.0" prefWidth="50.0">
+               <graphic>
+                  <ImageView fx:id="_optionsButtonImageView" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" styleClass="imageview">
+                     <image>
+                        <Image url="@../images/boutonOptions.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <tooltip>
+                  <Tooltip text="Options" />
+               </tooltip>
+            </Button>
+            <Button fx:id="_informationsButton" layoutX="360.0" layoutY="31.0" mnemonicParsing="false" onAction="#afficherDialog" prefHeight="50.0" prefWidth="50.0">
+               <graphic>
+                  <ImageView fx:id="_informationsButtonImageView" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" styleClass="imageview">
+                     <image>
+                        <Image url="@../images/boutonInformations.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <tooltip>
+                  <Tooltip text="Règles - Assistance" />
+               </tooltip>
+            </Button>
+            <Button layoutX="393.0" layoutY="31.0" mnemonicParsing="false" onAction="#boutonQuitter" prefHeight="50.0" prefWidth="50.0">
+               <graphic>
+                  <ImageView fx:id="_quitterButtonImageView" fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true" styleClass="imageview">
+                     <image>
+                        <Image url="@../images/boutonQuitter.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+               <tooltip>
+                  <Tooltip text="Quitter le jeu" />
+               </tooltip>
+            </Button>
+         </children>
+      </HBox>
+      <Label fx:id="_title" text="Pierre Feuille Ciseaux - VS L'Ordinateur">
+         <font>
+            <Font name="Verdana Bold" size="24.0" />
+         </font>
+      </Label>
+   </children>
+</VBox>
